@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Digital Panitia RBT | SMK CHERANG RUKU (KSSM T1–T3)</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        blueprint: {
+                            950: '#070D1D',
+                            900: '#0F172A',
+                            800: '#16213E',
+                            700: '#1E293B',
+                        },
+                        royal: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        },
+                        electric: {
+                            400: '#22D3EE',
+                            500: '#06B6D4',
+                        },
+                        crestgold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Corak Grid Kejuruteraan Gelap (Hero & Seksyen Bengkel) */
+        .blueprint-dark {
+            background-color: #0F172A;
+            background-image:
+                linear-gradient(to right, rgba(6, 182, 212, 0.09) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.09) 1px, transparent 1px),
+                linear-gradient(to right, rgba(250, 204, 21, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(250, 204, 21, 0.04) 1px, transparent 1px);
+            background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+        }
+
+        /* Corak Grid Kejuruteraan Lembut (Latar Utama) */
+        .blueprint-light {
+            background-color: #F8FAFC;
+            background-image:
+                linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Garisan Penghubung Hierarki Carta Organisasi */
+        .org-line-v {
+            width: 2px;
+            background-color: #94A3B8;
+            margin: 0 auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284C7;
+        }
+    </style>
+</head>
+<body class="blueprint-light text-slate-800 font-sans antialiased selection:bg-royal-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- TEMPLAT SVG SANDARAN TERPERINCI LENCANA RASMI SMK CHERANG RUKU         -->
+    <!-- ===================================================================== -->
+    <template id="smkcr-crest-svg-template">
+        <svg viewBox="0 0 260 225" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-contain" aria-label="Lencana Rasmi SMK Cherang Ruku">
+            <!-- Latar Putih Perisai Luar -->
+            <path d="M130 8 C144 8 153 18 161 36 L205 142 L238 142 C245 142 248 148 245 156 L228 196 C225 202 220 205 213 205 L203 205 L197 216 L63 216 L57 205 L47 205 C40 205 35 202 32 196 L15 156 C12 148 15 142 22 142 L55 142 L99 36 C107 18 116 8 130 8 Z"
+                  fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+
+            <!-- Reben Sisi Merah Kiri (19) & Kanan (90) -->
+            <path d="M58 148 L24 148 L38 188 L64 188 Z" fill="#DC2626" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M202 148 L236 148 L222 188 L196 188 Z" fill="#DC2626" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+            <text x="43" y="174" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#0F172A" text-anchor="middle">19</text>
+            <text x="217" y="174" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#0F172A" text-anchor="middle">90</text>
+
+            <!-- Perisai Utama Biru Diraja -->
+            <path d="M130 14 C140 14 148 23 155 40 L203 154 C208 167 200 180 185 180 L75 180 C60 180 52 167 57 154 L105 40 C112 23 120 14 130 14 Z"
+                  fill="#0284C7" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- Simbol Topi Konvokesyen & Obor Ilmu di Puncak -->
+            <polygon points="130,27 153,39 130,48 107,39" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M111 50 Q130 66 149 50 L145 56 Q130 70 115 56 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <!-- 3 Tiang / Pena Ilmu Putih -->
+            <path d="M113 66 L122 66 L122 82 L113 82 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <path d="M126 62 L134 62 L134 82 L126 82 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <path d="M138 66 L147 66 L147 82 L138 82 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+
+            <!-- Tiga Buku Kuning Bertulis BERDISIPLIN, BERUSAHA, BERBAKTI -->
+            <rect x="93" y="83" width="74" height="14" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.2"/>
+            <text x="130" y="93" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" fill="#0F172A" text-anchor="middle">BERDISIPLIN</text>
+
+            <rect x="88" y="97" width="84" height="14" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.2"/>
+            <text x="130" y="107" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" fill="#0F172A" text-anchor="middle">BERUSAHA</text>
+
+            <rect x="83" y="111" width="94" height="14" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.2"/>
+            <text x="130" y="121" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" fill="#0F172A" text-anchor="middle">BERBAKTI</text>
+
+            <!-- Batang & Mata Pensel di Tengah Bawah -->
+            <rect x="115" y="126" width="30" height="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+            <line x1="121" y1="126" x2="121" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <line x1="127" y1="126" x2="127" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <line x1="133" y1="126" x2="133" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <line x1="139" y1="126" x2="139" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <polygon points="115,150 145,150 130,171" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="125,164 135,164 130,171" fill="#0F172A"/>
+
+            <!-- Lambang Pengakap Merah di Sebelah Kiri -->
+            <g transform="translate(82, 146)">
+                <path d="M0 -18 C5 -10 6 -3 0 4 C-6 -3 -5 -10 0 -18 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.6"/>
+                <path d="M-2 -6 C-12 -11 -16 -3 -9 3 C-5 5 -2 2 -2 -6 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.6"/>
+                <path d="M2 -6 C12 -11 16 -3 9 3 C5 5 2 2 2 -6 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.6"/>
+                <circle cx="0" cy="-3" r="3" fill="#FACC15" stroke="#0F172A" stroke-width="1.2"/>
+                <path d="M-11 6 Q0 17 11 6 Q0 12 -11 6 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+            </g>
+
+            <!-- Bola Sepak Takraw Kuning di Sebelah Kanan -->
+            <g transform="translate(178, 147)">
+                <circle cx="0" cy="0" r="14" fill="#EAB308" stroke="#0F172A" stroke-width="2"/>
+                <path d="M-11 -6 Q0 2 11 -6 M-13 3 Q0 10 13 3 M-6 -12 Q2 0 -6 12 M6 -12 Q-2 0 6 12" fill="none" stroke="#0F172A" stroke-width="1.3"/>
+            </g>
+
+            <!-- Sepanduk Kuning Bawah Bertulis SEK MEN. KEB. CHERANG RUKU -->
+            <polygon points="57,184 203,184 195,210 65,210" fill="#FDE047" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+            <text x="130" y="201" font-family="Arial, sans-serif" font-weight="900" font-size="10.2" fill="#0F172A" text-anchor="middle" letter-spacing="0.2">SEK MEN. KEB. CHERANG RUKU</text>
+        </svg>
+    </template>
+
+    <!-- ===================================================================== -->
+    <!-- 1. NAVIGASI UTAMA (STICKY NAVBAR DENGAN LOGO RASMI SMK CHERANG RUKU)  -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-blueprint-900/95 backdrop-blur-md border-b border-royal-500/30 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Rasmi SMK Cherang Ruku & Tajuk Panitia -->
+                <a href="#utama" class="flex items-center gap-3 group min-w-0">
+                    <div class="w-12 h-11 sm:w-14 sm:h-12 rounded-xl bg-white p-1 shadow-lg shadow-black/30 border-2 border-crestgold-400/90 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0 overflow-hidden" data-crest-slot>
+                        <!-- Lencana SVG Data URI diisi automatik oleh JS -->
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-xs sm:text-sm md:text-base tracking-tight text-white truncate">PANITIA RBT • <span class="nav-school-title text-crestgold-400">SMK CHERANG RUKU</span></span>
+                            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-mono font-bold bg-royal-500/20 text-electric-400 border border-royal-400/30 rounded-md">KSSM T1–T3</span>
+                        </div>
+                        <p id="nav-school-subtitle" class="text-[11px] sm:text-xs text-slate-300 font-medium truncate">BERDISIPLIN • BERUSAHA • BERBAKTI | PPD Pasir Puteh, Kelantan</p>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden xl:flex items-center gap-4 text-sm font-semibold text-slate-300">
+                    <a href="#utama" class="hover:text-electric-400 transition-colors">Utama</a>
+                    <a href="#organisasi" class="hover:text-electric-400 transition-colors">Carta Organisasi</a>
+                    <a href="#dskp-rpt" class="hover:text-electric-400 transition-colors">DSKP &amp; RPT</a>
+                    <a href="#bank-soalan" class="hover:text-electric-400 transition-colors">Bank Soalan</a>
+                    <a href="#minit-mesyuarat" class="hover:text-electric-400 transition-colors">Minit Mesyuarat</a>
+                    <a href="#opr-panitia" class="text-crestgold-400 hover:text-crestgold-300 transition-colors flex items-center gap-1">
+                        <span>OPR</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-crestgold-400"></span>
+                    </a>
+                    <a href="#bengkel-utiliti" class="hover:text-electric-400 transition-colors">Bengkel &amp; Takwim</a>
+                </nav>
+
+                <!-- Butang Tindakan Pantas & Toggle Mobile -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <button onclick="openSchoolModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+                        <i data-lucide="settings-2" class="w-3.5 h-3.5 text-electric-400"></i>
+                        <span>Info &amp; Logo</span>
+                    </button>
+
+                    <a href="https://d2.delima.edu.my/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-crestgold-400 hover:bg-crestgold-300 text-blueprint-950 font-extrabold text-xs sm:text-sm shadow-md shadow-crestgold-500/20 transition active:scale-95">
+                        <span>DELIMa KPM</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-blueprint-900 border-t border-slate-800 px-4 pt-2 pb-5 space-y-1">
+            <a href="#utama" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-electric-400">Utama</a>
+            <a href="#organisasi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-electric-400">Carta Organisasi SMK Cherang Ruku</a>
+            <a href="#dskp-rpt" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-electric-400">DSKP &amp; RPT (Tingkatan 1, 2 &amp; 3)</a>
+            <a href="#bank-soalan" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-electric-400">Bank Soalan RBT (T1–T3)</a>
+            <a href="#minit-mesyuarat" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-electric-400">Arkib Minit Mesyuarat Panitia</a>
+            <a href="#opr-panitia" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-bold text-crestgold-400 hover:bg-slate-800">OPR &amp; Link Google Drive OPR</a>
+            <a href="#bengkel-utiliti" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 hover:text-electric-400">Pengurusan Bengkel Khas 5S &amp; Takwim</a>
+            <button onclick="openSchoolModal()" class="w-full mt-2 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-800 text-crestgold-400 text-sm font-bold">
+                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                <span>Kemaskini Info &amp; Logo Sekolah</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (IDENTITI RASMI SMK CHERANG RUKU & 5 PAUTAN DRIVE)    -->
+    <!-- ===================================================================== -->
+    <section id="utama" class="relative blueprint-dark text-white overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-royal-500/25">
+        <!-- Cahaya Ambien Studio -->
+        <div class="absolute -top-24 right-10 w-80 h-80 bg-royal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-crestgold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Kolum Kiri: Identiti Sekolah, Logo Besar & 5 Butang Akses Pantas Google Drive -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal-500/15 border border-royal-400/30 text-electric-400 text-xs font-mono font-bold tracking-wider uppercase">
+                            <span class="w-2 h-2 rounded-full bg-electric-400 animate-pulse"></span>
+                            KURIKULUM STANDARD SEKOLAH MENENGAH (KSSM)
+                        </span>
+                        <span id="hero-session-badge" class="px-3 py-1.5 rounded-full bg-crestgold-400/15 border border-crestgold-400/40 text-crestgold-300 text-xs font-mono font-bold">
+                            SESI PERSEKOLAHAN 2027
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold tracking-tight leading-[1.15]">
+                        Portal Digital Panitia <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-400 via-electric-400 to-crestgold-400">Reka Bentuk dan Teknologi</span>
+                    </h1>
+
+                    <!-- Kad Identiti Rasmi SMK CHERANG RUKU dengan Logo Rasmi -->
+                    <div class="bg-slate-900/95 border-2 border-royal-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-2xl shadow-2xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2 shadow-lg border-2 border-crestgold-400 flex items-center justify-center shrink-0 overflow-hidden" data-crest-slot>
+                                <!-- Lencana SVG Data URI diisi automatik oleh JS -->
+                            </div>
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-royal-500/20 text-royal-400 font-mono text-[10px] font-bold uppercase tracking-wider mb-1">
+                                    <span>PORTAL RASMI PANITIA RBT • PPD PASIR PUTEH</span>
+                                </div>
+                                <h2 id="hero-school-name" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">SMK CHERANG RUKU</h2>
+                                <p id="hero-school-motto" class="text-xs sm:text-sm font-bold text-crestgold-400 mt-0.5">“BERDISIPLIN • BERUSAHA • BERBAKTI”</p>
+                                <p id="hero-school-code" class="text-xs font-mono text-slate-300 mt-1">16700 Cherang Ruku, Pasir Puteh, Kelantan • Kod: DEA4288</p>
+                            </div>
+                        </div>
+                        <button onclick="openSchoolModal()" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-royal-600 text-white border border-slate-600 hover:border-royal-400 text-xs font-bold transition shrink-0">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5 text-crestgold-400"></i>
+                            <span>Info &amp; Logo</span>
+                        </button>
+                    </div>
+
+                    <!-- 5 Butang Akses Pantas Google Drive Rasmi Panitia RBT -->
+                    <div class="space-y-2.5 pt-1">
+                        <p class="text-[11px] font-mono font-bold uppercase tracking-wider text-electric-400 flex items-center gap-1.5">
+                            <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
+                            <span>AKSES PANTAS 5 FOLDER RASMI GOOGLE DRIVE PANITIA RBT:</span>
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl">
+                            <!-- 1. DSKP -->
+                            <a href="https://drive.google.com/drive/folders/1RfLqzoA-1mEsTRsVg5DgyL5UUom5zdk8" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between px-4 py-3 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-royal-600/25 transition active:scale-95 group">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="book-open-check" class="w-4 h-4 text-crestgold-300"></i>
+                                    <span>1. Folder DSKP RBT (T1–T3)</span>
+                                </span>
+                                <i data-lucide="external-link" class="w-4 h-4 opacity-80 group-hover:translate-x-0.5 transition-transform"></i>
+                            </a>
+
+                            <!-- 2. RPT -->
+                            <a href="https://drive.google.com/drive/folders/1fpoyReSIx1nIfOuS-htBy3kRR_rk6IgW" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between px-4 py-3 rounded-xl bg-crestgold-400 hover:bg-crestgold-300 text-blueprint-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-crestgold-500/20 transition active:scale-95 group">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="calendar-days" class="w-4 h-4 text-blueprint-900"></i>
+                                    <span>2. Folder RPT RBT (T1–T3)</span>
+                                </span>
+                                <i data-lucide="external-link" class="w-4 h-4 opacity-80 group-hover:translate-x-0.5 transition-transform"></i>
+                            </a>
+
+                            <!-- 3. Bank Soalan -->
+                            <a href="https://drive.google.com/drive/folders/1cWHGoVqeMzK1d5MGTjVXRilOyb7BvG8f" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 hover:border-electric-400 font-bold text-xs sm:text-sm transition active:scale-95 group">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="file-question" class="w-4 h-4 text-electric-400"></i>
+                                    <span>3. Folder Bank Soalan RBT</span>
+                                </span>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-electric-400"></i>
+                            </a>
+
+                            <!-- 4. Minit Mesyuarat -->
+                            <a href="https://drive.google.com/drive/folders/1OqVNhVFwglEVSk08yWi8_g71cAClTeaO" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 hover:border-emerald-400 font-bold text-xs sm:text-sm transition active:scale-95 group">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-400"></i>
+                                    <span>4. Folder Minit Mesyuarat</span>
+                                </span>
+                                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-emerald-400"></i>
+                            </a>
+
+                            <!-- 5. OPR Panitia RBT (Full Width pada Grid 2 Lajur) -->
+                            <a href="https://drive.google.com/drive/folders/1_Ett5JK5RVO79_C7z_kfIbX4qAylm9bh" target="_blank" rel="noopener noreferrer"
+                               class="sm:col-span-2 flex items-center justify-between px-4 py-3 rounded-xl bg-gradient-to-r from-slate-800 to-slate-800/90 hover:from-royal-700 hover:to-royal-600 text-white border border-crestgold-400/50 hover:border-crestgold-300 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95 group">
+                                <span class="flex items-center gap-2.5">
+                                    <i data-lucide="file-badge" class="w-4 h-4 text-crestgold-400"></i>
+                                    <span>5. Folder Utama Google Drive OPR (One Page Report) Panitia RBT</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-mono text-crestgold-300">
+                                    <span>Buka &amp; Muat Naik</span>
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolum Kanan: Panel Spesifikasi Digital Panitia SMK Cherang Ruku -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/95 border border-royal-500/30 rounded-2xl p-6 shadow-2xl relative">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-crestgold-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <span class="font-mono text-[11px] text-electric-400">SMKCR_RBT_HUB // SESI_2027</span>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-start gap-3">
+                                <div class="p-2 rounded-lg bg-royal-500/15 text-royal-400 shrink-0">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-white">5 Folder Google Drive Rasmi Terbenam</h3>
+                                    <p class="text-xs text-slate-400 mt-0.5">Semua pautan folder induk DSKP, RPT, Bank Soalan, Minit Mesyuarat dan OPR Panitia RBT sedia diakses terus tanpa tetapan tambahan.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-start gap-3">
+                                <div class="p-2 rounded-lg bg-crestgold-400/15 text-crestgold-400 shrink-0">
+                                    <i data-lucide="file-badge" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-white">Pelaporan OPR 1-Muka Surat &amp; Bengkel 5S</h3>
+                                    <p class="text-xs text-slate-400 mt-0.5">Muat naik terus fail OPR ke folder Drive sekolah, cetak ringkasan OPR rasmi, pantau 3 bengkel khas 5S serta lapor kerosakan KEW.PA.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-start gap-3">
+                                <div class="p-2 rounded-lg bg-emerald-500/15 text-emerald-400 shrink-0">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-white">Carta Organisasi &amp; Rekod Tersimpan</h3>
+                                    <p class="text-xs text-slate-400 mt-0.5">Jawatankuasa Panitia RBT SMK Cherang Ruku dan senarai rekod baharu disimpan automatik dalam memori pelayar.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                            <span class="text-slate-400 font-mono">Status Pautan: <span class="text-emerald-400 font-bold">5 Folder Drive Aktif</span></span>
+                            <button onclick="resetAllPortalData()" class="text-rose-400 hover:text-rose-300 underline font-medium">Pulih Pautan Asal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Kad Ringkasan Navigasi Seksyen -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 mt-12 pt-8 border-t border-slate-800">
+                <a href="#organisasi" class="group bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-royal-500/50 rounded-2xl p-4 flex items-center gap-3.5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-royal-500/15 text-royal-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i data-lucide="network" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm sm:text-base font-extrabold text-white">Organisasi</p>
+                        <p class="text-xs text-slate-400">Carta Panitia RBT</p>
+                    </div>
+                </a>
+
+                <a href="#dskp-rpt" class="group bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-electric-500/50 rounded-2xl p-4 flex items-center gap-3.5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-electric-500/15 text-electric-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm sm:text-base font-extrabold text-white">DSKP &amp; RPT</p>
+                        <p class="text-xs text-slate-400">Tingkatan 1, 2 &amp; 3</p>
+                    </div>
+                </a>
+
+                <a href="#bank-soalan" class="group bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-crestgold-500/50 rounded-2xl p-4 flex items-center gap-3.5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-crestgold-400/15 text-crestgold-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i data-lucide="file-question" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p id="stat-soalan-count" class="text-sm sm:text-base font-extrabold text-white">Bank Soalan</p>
+                        <p class="text-xs text-slate-400">UASA, UPSA &amp; PBD</p>
+                    </div>
+                </a>
+
+                <a href="#minit-mesyuarat" class="group bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-4 flex items-center gap-3.5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p id="stat-minit-count" class="text-sm sm:text-base font-extrabold text-white">Minit Mesyuarat</p>
+                        <p class="text-xs text-slate-400">Arkib Google Drive</p>
+                    </div>
+                </a>
+
+                <a href="#opr-panitia" class="col-span-2 sm:col-span-1 group bg-slate-900/90 hover:bg-slate-800 border border-crestgold-400/40 hover:border-crestgold-400 rounded-2xl p-4 flex items-center gap-3.5 transition">
+                    <div class="w-11 h-11 rounded-xl bg-crestgold-400/20 text-crestgold-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i data-lucide="file-badge" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p id="stat-opr-count" class="text-sm sm:text-base font-extrabold text-crestgold-300">OPR &amp; Bengkel</p>
+                        <p class="text-xs text-slate-400">Laporan 1-Muka Surat</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKSYEN 1: CARTA ORGANISASI PANITIA RBT SMK CHERANG RUKU              -->
+    <!-- ===================================================================== -->
+    <section id="organisasi" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-royal-600">STRUKTUR TADBIR URUS KURIKULUM • SESI 2027</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 mt-1">Carta Organisasi Panitia RBT SMK Cherang Ruku (Sesi 2027)</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">Jawatankuasa Induk dan Pelaksana Bidang Teknik &amp; Vokasional Sesi Persekolahan 2027 (KSSM Tingkatan 1, 2 &amp; 3).</p>
+            </div>
+            <button onclick="openOrgModal()" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blueprint-900 hover:bg-royal-600 text-white text-xs sm:text-sm font-bold shadow-md transition">
+                <i data-lucide="users-round" class="w-4 h-4 text-crestgold-400"></i>
+                <span>Kemaskini Carta</span>
+            </button>
+        </div>
+
+        <!-- Kepala Rasmi Carta Organisasi dengan Logo SMK Cherang Ruku -->
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pb-8 mb-8 border-b border-slate-200 text-center sm:text-left">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 border-2 border-blueprint-900 shadow-md flex items-center justify-center shrink-0 overflow-hidden" data-crest-slot>
+                    <!-- Lencana SVG Data URI diisi automatik oleh JS -->
+                </div>
+                <div>
+                    <p class="text-xs font-mono font-bold uppercase tracking-widest text-royal-600">JAWATANKUASA KURIKULUM • BIDANG TEKNIK &amp; VOKASIONAL • SESI 2027</p>
+                    <h3 class="org-school-label text-xl sm:text-2xl font-extrabold text-blueprint-900">SMK CHERANG RUKU</h3>
+                    <p class="text-xs font-bold text-crestgold-600">“BERDISIPLIN • BERUSAHA • BERBAKTI” • PPD Pasir Puteh, Kelantan</p>
+                </div>
+            </div>
+
+            <!-- Hierarki Organisasi -->
+            <div class="space-y-0">
+                <!-- Aras 1: Penaung (Pengetua) -->
+                <div class="flex justify-center">
+                    <div class="w-full max-w-xs bg-slate-50 rounded-2xl p-4 border-2 border-blueprint-900 shadow-sm text-center">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-blueprint-900 text-white font-mono text-[10px] font-bold uppercase tracking-wider mb-1.5">PENAUNG • PENGETUA</span>
+                        <h4 id="org-pengetua" class="font-extrabold text-blueprint-900 text-sm sm:text-base">Tn. Hj. Zulkifli bin Abdul Rahman</h4>
+                    </div>
+                </div>
+
+                <div class="org-line-v h-5"></div>
+
+                <!-- Aras 2: Penasihat (PK Pentadbiran) -->
+                <div class="flex justify-center">
+                    <div class="w-full max-w-xs bg-slate-50 rounded-2xl p-4 border border-slate-300 shadow-sm text-center">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 font-mono text-[10px] font-bold uppercase tracking-wider mb-1.5">PENASIHAT • PK PENTADBIRAN</span>
+                        <h4 id="org-pk1" class="font-bold text-blueprint-900 text-sm sm:text-base">Pn. Hjh. Noraini binti Mohd Yusof</h4>
+                    </div>
+                </div>
+
+                <div class="org-line-v h-5"></div>
+
+                <!-- Aras 3: Pengerusi Bersama (GKMP Teknik & Vokasional) -->
+                <div class="flex justify-center">
+                    <div class="w-full max-w-sm bg-sky-50/70 rounded-2xl p-4 border-2 border-royal-600 shadow-sm text-center">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-royal-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider mb-1.5">PENGERUSI BERSAMA • GKMP TEKNIK &amp; VOKASIONAL</span>
+                        <h4 id="org-gkmp" class="font-extrabold text-blueprint-900 text-sm sm:text-base">En. Kamarul Zaman bin Hashim</h4>
+                    </div>
+                </div>
+
+                <div class="org-line-v h-5"></div>
+
+                <!-- Aras 4: Ketua Panitia RBT -->
+                <div class="flex justify-center">
+                    <div class="w-full max-w-md bg-gradient-to-br from-blueprint-900 to-blueprint-800 text-white rounded-2xl p-5 border-2 border-crestgold-400 shadow-xl text-center">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-crestgold-400 text-blueprint-950 font-mono text-[11px] font-extrabold uppercase tracking-wider mb-2">KETUA PANITIA RBT</span>
+                        <h4 id="org-kp" class="font-extrabold text-white text-base sm:text-lg">Cikgu Ahmad Firdaus bin Razak</h4>
+                        <p class="text-xs text-electric-400 font-mono mt-1">Penyelaras Kurikulum &amp; Inovasi RBT SMK Cherang Ruku</p>
+                    </div>
+                </div>
+
+                <div class="org-line-v h-6"></div>
+
+                <!-- Garis Melintang Aras 5 (Setiausaha & Bendahari) -->
+                <div class="hidden sm:block w-1/2 mx-auto h-0.5 bg-slate-400"></div>
+                <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                    <div class="flex flex-col items-center">
+                        <div class="hidden sm:block org-line-v h-4"></div>
+                        <div class="w-full bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-sm text-center hover:border-royal-500 transition">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-crestgold-600 border border-amber-200 font-mono text-[10px] font-bold uppercase mb-1.5">SETIAUSAHA PANITIA</span>
+                            <h5 id="org-su" class="font-bold text-blueprint-900 text-sm sm:text-base">Cikgu Nurul Aina binti Zulkifli</h5>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Minit Mesyuarat, Fail Induk &amp; Data PBD</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <div class="hidden sm:block org-line-v h-4"></div>
+                        <div class="w-full bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-sm text-center hover:border-royal-500 transition">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 border border-emerald-200 font-mono text-[10px] font-bold uppercase mb-1.5">BENDAHARI / PCG</span>
+                            <h5 id="org-bendahari" class="font-bold text-blueprint-900 text-sm sm:text-base">Cikgu Siti Aminah binti Ismail</h5>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Perolehan Bahan Habis Guna &amp; Kewangan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="org-line-v h-6"></div>
+
+                <!-- Garis Melintang Aras 6 (4 Jawatankuasa Pelaksana) -->
+                <div class="hidden lg:block w-3/4 mx-auto h-0.5 bg-slate-400"></div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Penyelaras T1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="hidden lg:block org-line-v h-4"></div>
+                        <div class="w-full h-full bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-sm text-center hover:border-royal-500 transition flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-100 text-royal-700 border border-cyan-200 font-mono text-[10px] font-bold uppercase mb-2">PENYELARAS TINGKATAN 1</span>
+                                <h5 id="org-t1" class="font-bold text-blueprint-900 text-sm">Cikgu Rajesh Kumar a/l Subramaniam</h5>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-200">RPT, UASA &amp; PBD Tingkatan 1</p>
+                        </div>
+                    </div>
+
+                    <!-- Penyelaras T2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="hidden lg:block org-line-v h-4"></div>
+                        <div class="w-full h-full bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-sm text-center hover:border-royal-500 transition flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-100 text-royal-700 border border-cyan-200 font-mono text-[10px] font-bold uppercase mb-2">PENYELARAS TINGKATAN 2</span>
+                                <h5 id="org-t2" class="font-bold text-blueprint-900 text-sm">Cikgu Lim Wei Jie</h5>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-200">RPT, UASA &amp; PBD Tingkatan 2</p>
+                        </div>
+                    </div>
+
+                    <!-- Penyelaras T3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="hidden lg:block org-line-v h-4"></div>
+                        <div class="w-full h-full bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-sm text-center hover:border-royal-500 transition flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-crestgold-600 border border-amber-200 font-mono text-[10px] font-bold uppercase mb-2">PENYELARAS TINGKATAN 3</span>
+                                <h5 id="org-t3" class="font-bold text-blueprint-900 text-sm">Cikgu Farah Diana binti Omar</h5>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-200">Projek Produk &amp; UASA Tingkatan 3</p>
+                        </div>
+                    </div>
+
+                    <!-- Penyelaras Bengkel & Aset -->
+                    <div class="flex flex-col items-center">
+                        <div class="hidden lg:block org-line-v h-4"></div>
+                        <div class="w-full h-full bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-sm text-center hover:border-royal-500 transition flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-purple-100 text-purple-700 border border-purple-200 font-mono text-[10px] font-bold uppercase mb-2">BENGKEL &amp; ASET (KEW.PA)</span>
+                                <h5 id="org-bengkel" class="font-bold text-blueprint-900 text-sm">Cikgu Mohd Hafiz bin Ramli</h5>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-200">Keselamatan 5S, Inventori &amp; Mesin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKSYEN 2: DSKP & RPT RBT TINGKATAN 1, 2 DAN 3 (PAUTAN GOOGLE DRIVE)  -->
+    <!-- ===================================================================== -->
+    <section id="dskp-rpt" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-wider text-royal-600">DOKUMEN KURIKULUM RASMI KSSM • SESI 2027</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 mt-1">DSKP &amp; RPT RBT Tingkatan 1, 2 dan 3 (Sesi 2027)</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">Akses folder utama Google Drive DSKP dan RPT Sesi 2027 SMK Cherang Ruku serta semak ringkasan bab silibus rasmi BPK KPM.</p>
+                </div>
+
+                <!-- Tab Pilihan Tingkatan -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-100 border border-slate-200 self-start md:self-auto" id="dskp-tabs">
+                    <button data-form="t1" class="dskp-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-blueprint-900 text-white shadow transition">Tingkatan 1</button>
+                    <button data-form="t2" class="dskp-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-blueprint-900 transition">Tingkatan 2</button>
+                    <button data-form="t3" class="dskp-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-blueprint-900 transition">Tingkatan 3</button>
+                    <button data-form="semua" class="dskp-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-blueprint-900 transition">Semua (T1–T3)</button>
+                </div>
+            </div>
+
+            <!-- Bar Akses Folder Utama Google Drive DSKP & RPT -->
+            <div class="grid md:grid-cols-2 gap-4 mb-8">
+                <!-- Folder Utama DSKP -->
+                <div class="bg-sky-50/80 border-2 border-royal-500/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-royal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-royal-700">FOLDER UTAMA GOOGLE DRIVE</span>
+                            <h3 class="font-extrabold text-blueprint-900 text-sm sm:text-base">Koleksi DSKP RBT (Tingkatan 1, 2 &amp; 3)</h3>
+                            <p class="text-[11px] font-mono text-slate-500 truncate mt-0.5">https://drive.google.com/drive/folders/1RfLqzoA-1mEsTRsVg5DgyL5UUom5zdk8</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="copyLinkToClipboard('https://drive.google.com/drive/folders/1RfLqzoA-1mEsTRsVg5DgyL5UUom5zdk8')" title="Salin Pautan DSKP" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                        <a href="https://drive.google.com/drive/folders/1RfLqzoA-1mEsTRsVg5DgyL5UUom5zdk8" target="_blank" rel="noopener noreferrer"
+                           class="px-4 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+                            <span>Buka Folder DSKP</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Folder Utama RPT -->
+                <div class="bg-amber-50/80 border-2 border-crestgold-400/50 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-crestgold-400 text-blueprint-950 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-crestgold-600">FOLDER UTAMA GOOGLE DRIVE • SESI 2027</span>
+                            <h3 class="font-extrabold text-blueprint-900 text-sm sm:text-base">Koleksi RPT RBT Sesi 2027 (Tingkatan 1, 2 &amp; 3)</h3>
+                            <p class="text-[11px] font-mono text-slate-500 truncate mt-0.5">https://drive.google.com/drive/folders/1fpoyReSIx1nIfOuS-htBy3kRR_rk6IgW</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="copyLinkToClipboard('https://drive.google.com/drive/folders/1fpoyReSIx1nIfOuS-htBy3kRR_rk6IgW')" title="Salin Pautan RPT" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                        <a href="https://drive.google.com/drive/folders/1fpoyReSIx1nIfOuS-htBy3kRR_rk6IgW" target="_blank" rel="noopener noreferrer"
+                           class="px-4 py-2.5 rounded-xl bg-crestgold-400 hover:bg-crestgold-300 text-blueprint-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+                            <span>Buka Folder RPT</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kad DSKP & RPT (Dijana oleh JS) -->
+            <div id="dskp-rpt-grid" class="grid md:grid-cols-2 gap-6">
+                <!-- Kandungan dinamik daripada JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKSYEN 3: BANK SOALAN & PENTAKSIRAN RBT (TINGKATAN 1, 2 & 3)         -->
+    <!-- ===================================================================== -->
+    <section id="bank-soalan" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-crestgold-600">PENTAKSIRAN BILIK DARJAH &amp; UASA • SESI 2027</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 mt-1">Bank Soalan &amp; Pentaksiran RBT Sesi 2027 (Tingkatan 1, 2 &amp; 3)</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">Koleksi kertas peperiksaan UASA, ujian pertengahan sesi, latihan topikal KBAT, dan skema pemarkahan SMK Cherang Ruku Sesi 2027.</p>
+            </div>
+
+            <button onclick="openQuestionModal()" class="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blueprint-900 hover:bg-royal-600 text-white font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-crestgold-400"></i>
+                <span>+ Daftar Set Soalan Baharu</span>
+            </button>
+        </div>
+
+        <!-- Kad Induk Folder Utama Bank Soalan (Google Drive) -->
+        <div class="bg-gradient-to-r from-blueprint-900 via-blueprint-800 to-slate-900 rounded-2xl p-5 sm:p-6 mb-8 border-2 border-crestgold-400/50 shadow-xl text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="flex items-start sm:items-center gap-4 min-w-0">
+                <div class="w-14 h-14 rounded-2xl bg-crestgold-400/20 border border-crestgold-400/40 text-crestgold-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="folder-archive" class="w-7 h-7"></i>
+                </div>
+                <div class="min-w-0">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-crestgold-400/20 text-crestgold-300 font-mono text-[10px] font-bold uppercase tracking-wider mb-1">REPOSITORI INDUK GOOGLE DRIVE</span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white">Folder Utama Bank Soalan &amp; Skema Jawapan RBT (T1–T3)</h3>
+                    <p class="text-xs font-mono text-slate-300 truncate max-w-xl mt-1">https://drive.google.com/drive/folders/1cWHGoVqeMzK1d5MGTjVXRilOyb7BvG8f</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button onclick="copyLinkToClipboard('https://drive.google.com/drive/folders/1cWHGoVqeMzK1d5MGTjVXRilOyb7BvG8f')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-4 h-4 text-electric-400"></i>
+                    <span>Salin Pautan</span>
+                </button>
+                <a href="https://drive.google.com/drive/folders/1cWHGoVqeMzK1d5MGTjVXRilOyb7BvG8f" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-2.5 rounded-xl bg-crestgold-400 hover:bg-crestgold-300 text-blueprint-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-crestgold-500/20 transition flex items-center gap-2 active:scale-95">
+                    <span>Buka Folder Utama Bank Soalan (Google Drive)</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Bar Penapis Tingkatan & Jenis Pentaksiran -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm mb-8 space-y-4">
+            <div class="grid md:grid-cols-12 gap-4 items-center">
+                <!-- Carian Kata Kunci -->
+                <div class="md:col-span-5 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="q-search" placeholder="Cari tajuk kertas soalan (cth: UASA, Mekatronik, Skema)..."
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500 focus:bg-white transition">
+                </div>
+
+                <!-- Penapis Tingkatan -->
+                <div class="md:col-span-4">
+                    <select id="q-filter-form" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-royal-500">
+                        <option value="semua">Semua Tingkatan (T1, T2 &amp; T3)</option>
+                        <option value="Tingkatan 1">Tingkatan 1</option>
+                        <option value="Tingkatan 2">Tingkatan 2</option>
+                        <option value="Tingkatan 3">Tingkatan 3</option>
+                    </select>
+                </div>
+
+                <!-- Penapis Jenis Pentaksiran -->
+                <div class="md:col-span-3">
+                    <select id="q-filter-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-royal-500">
+                        <option value="semua">Semua Jenis Pentaksiran</option>
+                        <option value="UASA / Akhir Sesi">UASA / Akhir Sesi</option>
+                        <option value="Ujian Pertengahan Sesi">Ujian Pertengahan Sesi</option>
+                        <option value="Latihan Topikal & KBAT">Latihan Topikal &amp; KBAT</option>
+                        <option value="Skema Jawapan & Rubrik PBD">Skema Jawapan &amp; Rubrik PBD</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Kad Bank Soalan -->
+        <div id="questions-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Dijana oleh JavaScript -->
+        </div>
+
+        <!-- Mesej Jika Tiada Keputusan -->
+        <div id="questions-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+            <i data-lucide="folder-open" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+            <p class="font-bold text-slate-700">Tiada set soalan ditemui bagi tapisan ini.</p>
+            <p class="text-xs text-slate-500 mt-1">Sila ubah pilihan tingkatan/jenis pentaksiran atau daftar set soalan baharu.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKSYEN 4: ARKIB MINIT MESYUARAT PANITIA (GOOGLE DRIVE)               -->
+    <!-- ===================================================================== -->
+    <section id="minit-mesyuarat" class="py-16 sm:py-20 bg-slate-100/90 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-royal-600">DOKUMENTASI &amp; REKOD RASMI PANITIA</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 mt-1">Arkib Minit Mesyuarat Panitia RBT</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">Akses terus folder utama Google Drive Minit Mesyuarat SMK Cherang Ruku dan urus rekod minit mesyuarat panitia.</p>
+            </div>
+
+            <!-- Banner Akses Terus Folder Utama Minit Mesyuarat Google Drive -->
+            <div class="bg-gradient-to-r from-blueprint-900 via-blueprint-800 to-slate-900 rounded-2xl p-5 sm:p-6 mb-10 border-2 border-emerald-500/40 shadow-xl text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="flex items-start sm:items-center gap-4 min-w-0">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="folder-git-2" class="w-7 h-7"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold uppercase tracking-wider mb-1">FOLDER INDUK GOOGLE DRIVE</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">Folder Utama Minit Mesyuarat Panitia RBT SMK Cherang Ruku</h3>
+                        <p class="text-xs font-mono text-slate-300 truncate max-w-xl mt-1">https://drive.google.com/drive/folders/1OqVNhVFwglEVSk08yWi8_g71cAClTeaO</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button onclick="copyLinkToClipboard('https://drive.google.com/drive/folders/1OqVNhVFwglEVSk08yWi8_g71cAClTeaO')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Salin Pautan</span>
+                    </button>
+                    <a href="https://drive.google.com/drive/folders/1OqVNhVFwglEVSk08yWi8_g71cAClTeaO" target="_blank" rel="noopener noreferrer"
+                       class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-blueprint-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition flex items-center gap-2 active:scale-95">
+                        <span>Buka Folder Google Drive</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Borang Muat Naik Pautan Google Drive (5 Kolum) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-royal-600/30 shadow-lg overflow-hidden">
+                    <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-royal-500/20 text-electric-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="cloud-upload" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-sm sm:text-base">Tambah Pautan Minit Mesyuarat</h3>
+                            <p class="text-[11px] text-slate-300">Simpan pautan fail spesifik Google Drive ke dalam senarai</p>
+                        </div>
+                    </div>
+
+                    <form id="minutes-form" onsubmit="handleAddMinute(event)" class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Tajuk / Bilangan Mesyuarat *</label>
+                            <input type="text" id="min-title" required placeholder="cth: Minit Mesyuarat Panitia RBT Bil. 1/2027"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500 focus:bg-white">
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Tarikh Mesyuarat *</label>
+                                <input type="date" id="min-date" required
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500 focus:bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Kategori Mesyuarat *</label>
+                                <select id="min-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-500 focus:bg-white">
+                                    <option value="Mesyuarat Panitia">Mesyuarat Panitia</option>
+                                    <option value="Kewangan PCG">Kewangan PCG</option>
+                                    <option value="Dialog Prestasi PBD">Dialog Prestasi PBD</option>
+                                    <option value="Taklimat Projek T3">Taklimat Projek T3</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">URL Pautan Google Drive *</label>
+                            <div class="relative">
+                                <i data-lucide="link" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="url" id="min-url" required value="https://drive.google.com/drive/folders/1OqVNhVFwglEVSk08yWi8_g71cAClTeaO"
+                                       class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-royal-500 focus:bg-white">
+                            </div>
+                            <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2 text-[11px] text-amber-900">
+                                <i data-lucide="info" class="w-4 h-4 text-crestgold-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Tip Akses Drive:</strong> Pastikan tetapan perkongsian fail Google Drive ditetapkan kepada <em>"Anyone with the link" (Viewer)</em> supaya semua guru boleh membukanya.</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Catatan Ringkas / Status Pengesahan</label>
+                            <textarea id="min-notes" rows="2" placeholder="cth: Disahkan • Penyelarasan RPT T1-T3, agihan PCG bengkel dan jadual pencerapan..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500 focus:bg-white"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm shadow-lg shadow-royal-600/20 transition flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span>Simpan Pautan Minit Mesyuarat</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Senarai Arkib Minit Mesyuarat (7 Kolum) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="archive" class="w-5 h-5 text-royal-600"></i>
+                            <h3 class="font-extrabold text-blueprint-900 text-base">Senarai Rekod Minit Mesyuarat</h3>
+                        </div>
+                        <select id="min-filter-cat" onchange="renderMinutes()" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-royal-500">
+                            <option value="semua">Semua Kategori</option>
+                            <option value="Mesyuarat Panitia">Mesyuarat Panitia</option>
+                            <option value="Kewangan PCG">Kewangan PCG</option>
+                            <option value="Dialog Prestasi PBD">Dialog Prestasi PBD</option>
+                            <option value="Taklimat Projek T3">Taklimat Projek T3</option>
+                        </select>
+                    </div>
+
+                    <div id="minutes-list" class="space-y-3.5">
+                        <!-- Dijana oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKSYEN 5: RUANGAN OPR (ONE PAGE REPORT) & PAUTAN GOOGLE DRIVE OPR    -->
+    <!-- ===================================================================== -->
+    <section id="opr-panitia" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-crestgold-600">PELAPORAN PROGRAM &amp; AKTIVITI PANITIA</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 mt-1">OPR (One Page Report) &amp; Pautan Google Drive OPR</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">Pusat sehenti muat naik dan arkib pelaporan bergambar 1-muka surat (OPR) aktiviti kurikulum, bengkel, PLC dan STEM Panitia RBT SMK Cherang Ruku.</p>
+            </div>
+
+            <!-- Panel Folder Utama Google Drive OPR Panitia RBT -->
+            <div class="bg-gradient-to-r from-blueprint-900 via-blueprint-800 to-slate-900 rounded-2xl p-5 sm:p-6 mb-10 border-2 border-royal-500/40 shadow-xl text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="flex items-start sm:items-center gap-4 min-w-0">
+                    <div class="w-14 h-14 rounded-2xl bg-royal-500/20 border border-royal-400/40 text-electric-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="folder-up" class="w-7 h-7"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-crestgold-400/20 text-crestgold-300 font-mono text-[10px] font-bold uppercase tracking-wider mb-1">
+                            <span>FOLDER UTAMA GOOGLE DRIVE OPR PANITIA RBT</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">Repositori Utama Fail OPR Panitia RBT SMK Cherang Ruku</h3>
+                        <p id="opr-master-folder-display" class="text-xs font-mono text-slate-300 truncate max-w-xl mt-1">https://drive.google.com/drive/folders/1_Ett5JK5RVO79_C7z_kfIbX4qAylm9bh</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button onclick="copyOprMasterFolderLink()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-4 h-4 text-electric-400"></i>
+                        <span>Salin Pautan</span>
+                    </button>
+                    <button onclick="openOprFolderModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="settings" class="w-4 h-4 text-crestgold-400"></i>
+                        <span>Ubah Link Folder</span>
+                    </button>
+                    <a id="opr-master-folder-link" href="https://drive.google.com/drive/folders/1_Ett5JK5RVO79_C7z_kfIbX4qAylm9bh" target="_blank" rel="noopener noreferrer"
+                       class="px-5 py-2.5 rounded-xl bg-crestgold-400 hover:bg-crestgold-300 text-blueprint-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-crestgold-500/20 transition flex items-center gap-2 active:scale-95">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span>Buka &amp; Muat Naik ke Folder Drive OPR</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grid 2 Kolum: Borang Daftar OPR (Kiri) & Galeri Rekod OPR (Kanan) -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Borang Daftar Pautan OPR Google Drive (5 Kolum) -->
+                <div class="lg:col-span-5 bg-slate-50 rounded-2xl border-2 border-royal-600/30 shadow-lg overflow-hidden">
+                    <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-crestgold-400/20 text-crestgold-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-sm sm:text-base">Daftar Pautan OPR Google Drive</h3>
+                            <p class="text-[11px] text-slate-300">Rekodkan fail OPR (PDF / Canva / Slides / Docs) ke portal</p>
+                        </div>
+                    </div>
+
+                    <form id="opr-form" onsubmit="handleAddOpr(event)" class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Tajuk Program / Aktiviti OPR *</label>
+                            <input type="text" id="opr-title" required placeholder="cth: Bengkel Pemasangan Litar Mikropengawal Tingkatan 2"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500">
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Kategori Program *</label>
+                                <select id="opr-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-500">
+                                    <option value="Kurikulum & PdP">Kurikulum &amp; PdP</option>
+                                    <option value="Bengkel & PLC Guru">Bengkel &amp; PLC Guru</option>
+                                    <option value="Minggu STEM & Inovasi">Minggu STEM &amp; Inovasi</option>
+                                    <option value="Pertandingan & Kokurikulum">Pertandingan &amp; Kokurikulum</option>
+                                    <option value="Pengurusan & 5S Bengkel">Pengurusan &amp; 5S Bengkel</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Tarikh Pelaksanaan *</label>
+                                <input type="date" id="opr-date" required
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Kumpulan Sasaran &amp; Lokasi *</label>
+                            <input type="text" id="opr-target" required placeholder="cth: Semua Murid Tingkatan 2 • Bengkel Elektronik RBT"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Pautan Fail OPR Google Drive *</label>
+                            <div class="relative">
+                                <i data-lucide="link" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="url" id="opr-url" required value="https://drive.google.com/drive/folders/1_Ett5JK5RVO79_C7z_kfIbX4qAylm9bh"
+                                       class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-royal-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Catatan Ringkas Impak Program *</label>
+                            <textarea id="opr-impact" rows="2" required placeholder="cth: 95% murid berjaya membina simulasi litar mikropengawal dan mencapai sekurang-kurangnya TP4."
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm shadow-lg shadow-royal-600/20 transition flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span>Simpan Rekod OPR ke Portal</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Galeri & Senarai Rekod OPR Panitia RBT (7 Kolum) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- Bar Carian & Penapis Kategori OPR -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="file-badge" class="w-5 h-5 text-royal-600"></i>
+                                <h3 class="font-extrabold text-blueprint-900 text-base">Senarai Rekod OPR Panitia RBT</h3>
+                            </div>
+                            <div class="relative sm:w-64">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="opr-search" oninput="renderOprList()" placeholder="Cari tajuk OPR..."
+                                       class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-royal-500">
+                            </div>
+                        </div>
+
+                        <!-- Tab Penapis Kategori OPR -->
+                        <div class="flex flex-wrap gap-1.5" id="opr-category-tabs">
+                            <button data-oprcat="semua" class="opr-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blueprint-900 text-white transition">Semua</button>
+                            <button data-oprcat="Kurikulum & PdP" class="opr-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-royal-500 transition">Kurikulum &amp; PdP</button>
+                            <button data-oprcat="Bengkel & PLC Guru" class="opr-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-royal-500 transition">Bengkel &amp; PLC</button>
+                            <button data-oprcat="Minggu STEM & Inovasi" class="opr-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-royal-500 transition">STEM &amp; Inovasi</button>
+                            <button data-oprcat="Pertandingan & Kokurikulum" class="opr-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-royal-500 transition">Pertandingan</button>
+                            <button data-oprcat="Pengurusan & 5S Bengkel" class="opr-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-royal-500 transition">Pengurusan &amp; 5S</button>
+                        </div>
+                    </div>
+
+                    <!-- Senarai Kad OPR -->
+                    <div id="opr-list" class="space-y-3.5">
+                        <!-- Dijana secara dinamik oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKSYEN 6: PENGURUSAN BENGKEL KHAS 5S & TAKWIM AKTIVITI / PLC PANITIA -->
+    <!-- ===================================================================== -->
+    <section id="bengkel-utiliti" class="py-16 sm:py-20 blueprint-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-electric-400">OPERASI BENGKEL &amp; PERANCANGAN TAHUNAN</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Pengurusan Bengkel Khas 5S &amp; Takwim Aktiviti / PLC Panitia</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-1">Pemantauan status 3 bengkel khas RBT, pematuhan amalan 5S, laporan kerosakan alatan (KEW.PA) serta takwim aktiviti tahunan SMK Cherang Ruku.</p>
+            </div>
+
+            <!-- Susun Atur Grid Seimbang 2 Lajur (Tanpa Kalkulator Kos) -->
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <!-- LAJUR 1 (7 Kolum): Status 3 Bengkel Khas, SOP 5S & Laporan Kerosakan Alatan -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="calendar-check" class="w-5 h-5 text-electric-400"></i>
+                                <h3 class="font-bold text-base sm:text-lg">Status 3 Bengkel Khas RBT SMK Cherang Ruku</h3>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">Amalan 5S</span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-3.5">
+                            <!-- Bengkel 1 -->
+                            <div class="p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-2">
+                                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-crestgold-400 font-mono text-[10px] font-bold">BENGKEL 01</span>
+                                <h4 class="font-bold text-sm text-white">Bengkel Kayu &amp; Logam</h4>
+                                <p class="text-xs text-slate-400">Gergaji jig, mesin gerudi lantai, apit G, meja kerja kayu.</p>
+                                <div class="pt-2 border-t border-slate-700 flex items-center justify-between text-[11px]">
+                                    <span class="text-emerald-400 font-semibold">● Sedia Digunakan</span>
+                                </div>
+                            </div>
+
+                            <!-- Bengkel 2 -->
+                            <div class="p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-2">
+                                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-electric-400 font-mono text-[10px] font-bold">BENGKEL 02</span>
+                                <h4 class="font-bold text-sm text-white">Bengkel Elektronik &amp; Mekatronik</h4>
+                                <p class="text-xs text-slate-400">Kit Arduino, Micro:bit, Pencetak 3D, stesen pemateri, multimeter.</p>
+                                <div class="pt-2 border-t border-slate-700 flex items-center justify-between text-[11px]">
+                                    <span class="text-emerald-400 font-semibold">● Sedia Digunakan</span>
+                                </div>
+                            </div>
+
+                            <!-- Bengkel 3 -->
+                            <div class="p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-2">
+                                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-mono text-[10px] font-bold">BENGKEL 03</span>
+                                <h4 class="font-bold text-sm text-white">Bengkel Jahitan &amp; Masakan</h4>
+                                <p class="text-xs text-slate-400">Mesin jahit elektrik, ketuhar, meja penyediaan makanan.</p>
+                                <div class="pt-2 border-t border-slate-700 flex items-center justify-between text-[11px]">
+                                    <span class="text-crestgold-400 font-semibold">● Penyelenggaraan Ringan</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Senarai Semak SOP Keselamatan 5S Interaktif -->
+                        <div class="bg-slate-800/60 border border-slate-700/80 rounded-xl p-4">
+                            <h4 class="text-xs font-mono font-bold uppercase text-crestgold-400 mb-3 flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                <span>Senarai Semak SOP Keselamatan Bengkel &amp; Amalan 5S</span>
+                            </h4>
+                            <div class="grid sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-900/70 cursor-pointer hover:bg-slate-900 transition">
+                                    <input type="checkbox" checked class="mt-0.5 rounded text-royal-500 focus:ring-0">
+                                    <span>Suis utama &amp; pengudaraan bengkel dihidupkan sebelum murid masuk.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-900/70 cursor-pointer hover:bg-slate-900 transition">
+                                    <input type="checkbox" checked class="mt-0.5 rounded text-royal-500 focus:ring-0">
+                                    <span>Murid memakai kasut bertutup &amp; apron kerja amali.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-900/70 cursor-pointer hover:bg-slate-900 transition">
+                                    <input type="checkbox" class="mt-0.5 rounded text-royal-500 focus:ring-0">
+                                    <span>Gogal keselamatan digunakan semasa memotong/menggerudi.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-900/70 cursor-pointer hover:bg-slate-900 transition">
+                                    <input type="checkbox" class="mt-0.5 rounded text-royal-500 focus:ring-0">
+                                    <span>Alatan disusun semula pada panel alatan (Sisih &amp; Susun) selepas PdP.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Borang Pantas Laporan Kerosakan Alatan/Mesin -->
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-crestgold-400"></i>
+                            <h3 class="font-bold text-base sm:text-lg">Borang Pantas Laporan Kerosakan Alatan (KEW.PA)</h3>
+                        </div>
+
+                        <form onsubmit="handleDamageReport(event)" class="grid sm:grid-cols-2 gap-3.5 text-sm">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nama Guru Pelapor *</label>
+                                <input type="text" id="dmg-teacher" required placeholder="cth: Cikgu Hafiz" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white focus:outline-none focus:border-electric-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Lokasi Bengkel *</label>
+                                <select id="dmg-workshop" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white focus:outline-none focus:border-electric-400">
+                                    <option value="Bengkel Kayu & Logam">Bengkel Kayu &amp; Logam</option>
+                                    <option value="Bengkel Elektronik & Mekatronik">Bengkel Elektronik &amp; Mekatronik</option>
+                                    <option value="Bengkel Jahitan & Masakan">Bengkel Jahitan &amp; Masakan</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nama Alatan / Mesin &amp; No. Siri KEW.PA *</label>
+                                <input type="text" id="dmg-item" required placeholder="cth: Mesin Gerudi Mudah Alih (KEW.PA-3/14)" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white focus:outline-none focus:border-electric-400">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Perincian Kerosakan *</label>
+                                <textarea id="dmg-desc" rows="2" required placeholder="Nyatakan keadaan kerosakan untuk tindakan Penyelaras Aset..." class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white focus:outline-none focus:border-electric-400"></textarea>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-crestgold-400 hover:bg-crestgold-300 text-blueprint-950 font-extrabold text-xs sm:text-sm transition">
+                                    Hantar Laporan Kerosakan Alatan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- LAJUR 2 (5 Kolum): Takwim Aktiviti Tahunan, PLC & Pautan Rasmi KPM -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Takwim Tahunan & PLC -->
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                        <h3 class="font-bold text-base sm:text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="calendar-range" class="w-5 h-5 text-electric-400"></i>
+                            <span>Takwim Aktiviti Tahunan &amp; Sesi PLC Panitia 2027</span>
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-royal-500/20 text-electric-400 font-mono text-xs font-bold shrink-0">FEB 27</span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">PLC 1: Bengkel Pemantapan Arduino Uno &amp; Pencetak 3D (2027)</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Perkongsian amalan terbaik guru untuk silibus Reka Bentuk Elektronik T2 &amp; Mekatronik T3.</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-crestgold-400/20 text-crestgold-400 font-mono text-xs font-bold shrink-0">MEI 27</span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Pencerapan PdPc Fasa 1 &amp; Semakan Buku Latihan 2027</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Pemantauan standard pembelajaran amali bengkel oleh GKMP Teknik &amp; Vokasional.</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold shrink-0">OGO 27</span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Minggu STEM &amp; Pameran Inovasi RBT Sekolah 2027</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Pertandingan rekabentuk gajet mekanikal T2 &amp; pameran prototaip produk T3.</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-400 font-mono text-xs font-bold shrink-0">OKT 27</span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Penilaian Projek Penghasilan Produk Tingkatan 3 &amp; UASA 2027</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Penilaian dokumentasi laporan projek bertulis, produk berfungsi &amp; perekodan TP akhir idMe.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pautan Pantas Rasmi KPM & Alat Digital RBT -->
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                        <h3 class="font-bold text-base sm:text-lg mb-4 flex items-center gap-2">
+                            <i data-lucide="external-link" class="w-5 h-5 text-crestgold-400"></i>
+                            <span>Pautan Pantas Rasmi KPM &amp; Alat Digital RBT</span>
+                        </h3>
+                        <div class="grid gap-3">
+                            <a href="https://d2.delima.edu.my/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-between transition group">
+                                <div>
+                                    <h4 class="font-bold text-sm text-white group-hover:text-electric-400">Pelantar DELIMa 2.0 KPM</h4>
+                                    <p class="text-xs text-slate-400">Akses buku teks digital RBT T1–T3 &amp; Google Workspace</p>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-electric-400 shrink-0"></i>
+                            </a>
+                            <a href="https://idme.moe.gov.my/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-between transition group">
+                                <div>
+                                    <h4 class="font-bold text-sm text-white group-hover:text-electric-400">Sistem Pengurusan Pentaksiran (idMe / SPPB)</h4>
+                                    <p class="text-xs text-slate-400">Perekodan Tahap Penguasaan PBD &amp; markah UASA</p>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-electric-400 shrink-0"></i>
+                            </a>
+                            <a href="http://bpk.moe.gov.my/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-between transition group">
+                                <div>
+                                    <h4 class="font-bold text-sm text-white group-hover:text-electric-400">Bahagian Pembangunan Kurikulum (BPK)</h4>
+                                    <p class="text-xs text-slate-400">Muat turun dokumen DSKP KSSM rasmi &amp; modul sokongan</p>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-electric-400 shrink-0"></i>
+                            </a>
+                            <a href="https://www.tinkercad.com/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-between transition group">
+                                <div>
+                                    <h4 class="font-bold text-sm text-white group-hover:text-electric-400">Autodesk Tinkercad &amp; MakeCode</h4>
+                                    <p class="text-xs text-slate-400">Simulasi reka bentuk 3D (T1) &amp; litar mikropengawal (T2/T3)</p>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-electric-400 shrink-0"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. FOOTER PORTAL RASMI SMK CHERANG RUKU                               -->
+    <!-- ===================================================================== -->
+    <footer class="bg-blueprint-950 text-slate-400 border-t border-slate-800 pt-10 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl bg-white p-1 border-2 border-crestgold-400 shadow-md flex items-center justify-center shrink-0 overflow-hidden" data-crest-slot>
+                    <!-- Lencana SVG Data URI diisi automatik oleh JS -->
+                </div>
+                <div>
+                    <p id="footer-school-name" class="font-extrabold text-sm sm:text-base text-white">Portal Digital Panitia RBT • SMK CHERANG RUKU</p>
+                    <p class="text-xs text-crestgold-400 font-semibold">BERDISIPLIN • BERUSAHA • BERBAKTI | 16700 Cherang Ruku, Pasir Puteh, Kelantan</p>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right text-xs space-y-1">
+                <p class="text-slate-300 font-semibold">Kurikulum Standard Sekolah Menengah (KSSM) — Sesi Persekolahan 2027 (T1, T2 &amp; T3)</p>
+                <p class="font-mono text-slate-500">&copy; 2027 Hak Cipta Terpelihara Panitia RBT SMK Cherang Ruku</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: KEMASKINI INFO & LOGO SEKOLAH                                -->
+    <!-- ===================================================================== -->
+    <div id="school-modal" class="hidden fixed inset-0 z-50 bg-blueprint-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Kemaskini Info &amp; Logo Sekolah</h3>
+                <button onclick="closeModal('school-modal')" class="p-1 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveSchoolInfo(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Sekolah *</label>
+                    <input type="text" id="input-school-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Moto Sekolah *</label>
+                    <input type="text" id="input-school-motto" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-royal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Alamat / Kod Sekolah *</label>
+                    <input type="text" id="input-school-code" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-royal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tahun Sesi Persekolahan *</label>
+                    <input type="text" id="input-school-session" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-royal-500">
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Muat Naik / Tukar Fail Logo Sekolah (Pilihan)</label>
+                    <input type="file" id="input-school-logo" accept="image/*" onchange="previewUploadedLogo(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-600 file:text-white hover:file:bg-royal-500 cursor-pointer">
+                    <p class="text-[11px] text-slate-500 mt-1">Secara lalai menggunakan Lencana Vektor Rasmi SMK Cherang Ruku terbina dalam (tidak hilang di Google Sites atau telefon pintar).</p>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('school-modal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-sm font-bold">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: KEMASKINI CARTA ORGANISASI PANITIA                           -->
+    <!-- ===================================================================== -->
+    <div id="org-modal" class="hidden fixed inset-0 z-50 bg-blueprint-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <h3 class="font-extrabold text-base">Kemaskini Carta Organisasi Panitia RBT</h3>
+                <button onclick="closeModal('org-modal')" class="p-1 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveOrgInfo(event)" class="p-6 space-y-4 overflow-y-auto">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Penaung (Pengetua)</label>
+                        <input type="text" id="in-org-pengetua" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Penasihat (PK Pentadbiran)</label>
+                        <input type="text" id="in-org-pk1" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pengerusi Bersama (GKMP TekVok)</label>
+                        <input type="text" id="in-org-gkmp" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-crestgold-600 uppercase mb-1">Ketua Panitia RBT</label>
+                        <input type="text" id="in-org-kp" required class="w-full px-3 py-2 rounded-xl bg-amber-50/50 border border-amber-300 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Setiausaha Panitia RBT</label>
+                        <input type="text" id="in-org-su" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Bendahari / Penyelaras PCG</label>
+                        <input type="text" id="in-org-bendahari" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Penyelaras RBT Tingkatan 1</label>
+                        <input type="text" id="in-org-t1" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Penyelaras RBT Tingkatan 2</label>
+                        <input type="text" id="in-org-t2" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Penyelaras RBT Tingkatan 3</label>
+                        <input type="text" id="in-org-t3" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Penyelaras Bengkel &amp; Aset</label>
+                        <input type="text" id="in-org-bengkel" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('org-modal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-sm font-bold">Simpan Carta Organisasi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: SILIBUS RASMI & PAUTAN GOOGLE DRIVE (DSKP / RPT)             -->
+    <!-- ===================================================================== -->
+    <div id="syllabus-modal" class="hidden fixed inset-0 z-50 bg-blueprint-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <span id="syl-modal-badge" class="font-mono text-[11px] text-electric-400 uppercase">KSSM RBT</span>
+                    <h3 id="syl-modal-title" class="font-extrabold text-base">Kandungan Silibus &amp; Pautan Drive</h3>
+                </div>
+                <button onclick="closeModal('syllabus-modal')" class="p-1 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 space-y-5 overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Ringkasan Bab &amp; Standard Kandungan Rasmi</h4>
+                    <ul id="syl-modal-chapters" class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200"></ul>
+                </div>
+
+                <form onsubmit="saveDskpLink(event)" class="pt-4 border-t border-slate-200 space-y-3">
+                    <input type="hidden" id="syl-doc-id">
+                    <label class="block text-xs font-bold text-blueprint-900 uppercase">Kemaskini Pautan Google Drive Sekolah (DSKP / RPT Ini)</label>
+                    <input type="url" id="syl-drive-url" required placeholder="https://drive.google.com/..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-royal-500">
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="closeModal('syllabus-modal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">Tutup</button>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs sm:text-sm font-bold">Simpan Pautan Drive</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: DAFTAR PAUTAN BANK SOALAN (GOOGLE DRIVE)                     -->
+    <!-- ===================================================================== -->
+    <div id="question-modal" class="hidden fixed inset-0 z-50 bg-blueprint-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Daftar Pautan Bank Soalan (Google Drive)</h3>
+                <button onclick="closeModal('question-modal')" class="p-1 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleAddQuestion(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tajuk Set Soalan / Modul *</label>
+                    <input type="text" id="q-in-title" required placeholder="cth: Kertas UASA RBT Tingkatan 2 (Set 1 + Skema)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tingkatan *</label>
+                        <select id="q-in-form" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold">
+                            <option value="Tingkatan 1">Tingkatan 1</option>
+                            <option value="Tingkatan 2">Tingkatan 2</option>
+                            <option value="Tingkatan 3">Tingkatan 3</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenis Pentaksiran *</label>
+                        <select id="q-in-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold">
+                            <option value="UASA / Akhir Sesi">UASA / Akhir Sesi</option>
+                            <option value="Ujian Pertengahan Sesi">Ujian Pertengahan Sesi</option>
+                            <option value="Latihan Topikal & KBAT">Latihan Topikal &amp; KBAT</option>
+                            <option value="Skema Jawapan & Rubrik PBD">Skema Jawapan &amp; Rubrik PBD</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">URL Pautan Google Drive *</label>
+                    <input type="url" id="q-in-url" required value="https://drive.google.com/drive/folders/1cWHGoVqeMzK1d5MGTjVXRilOyb7BvG8f" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-mono">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Keterangan / Penyedia Soalan</label>
+                    <input type="text" id="q-in-desc" placeholder="cth: Merangkumi Bahagian A, B & C beserta JSU" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('question-modal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-crestgold-400 hover:bg-crestgold-300 text-blueprint-950 text-sm font-extrabold">Simpan Set Soalan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: TETAPKAN LINK FOLDER UTAMA GOOGLE DRIVE OPR                  -->
+    <!-- ===================================================================== -->
+    <div id="opr-folder-modal" class="hidden fixed inset-0 z-50 bg-blueprint-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Tetapkan Link Folder Utama Drive OPR</h3>
+                <button onclick="closeModal('opr-folder-modal')" class="p-1 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveOprMasterFolder(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">URL Folder Google Drive OPR Panitia *</label>
+                    <input type="url" id="in-opr-master-url" required placeholder="https://drive.google.com/drive/folders/..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-royal-500">
+                    <p class="text-[11px] text-slate-500 mt-1.5">Masukkan pautan folder induk Google Drive supaya guru-guru RBT boleh terus memuat naik fail OPR mereka ke folder tersebut.</p>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('opr-folder-modal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-sm font-bold">Simpan Link Folder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 6: PRATONTON RINGKASAN FORMAT OPR (1-MUKA SURAT) & SUNTING OPR   -->
+    <!-- ===================================================================== -->
+    <div id="opr-preview-modal" class="hidden fixed inset-0 z-50 bg-blueprint-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-blueprint-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-badge" class="w-5 h-5 text-crestgold-400"></i>
+                    <h3 class="font-extrabold text-base">Pratonton Ringkasan OPR (One Page Report)</h3>
+                </div>
+                <button onclick="closeModal('opr-preview-modal')" class="p-1 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5" id="opr-printable-area">
+                <!-- Kepala Rasmi OPR SMK Cherang Ruku -->
+                <div class="border-2 border-blueprint-900 rounded-2xl overflow-hidden">
+                    <div class="bg-blueprint-900 text-white p-4 flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-xl bg-white p-1 border border-crestgold-400 flex items-center justify-center shrink-0 overflow-hidden" data-crest-slot>
+                            <!-- Lencana SVG Data URI diisi automatik oleh JS -->
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-mono uppercase tracking-widest text-crestgold-400">ONE PAGE REPORT (OPR) • PANITIA RBT</p>
+                            <h4 class="org-school-label text-lg font-extrabold text-white">SMK CHERANG RUKU</h4>
+                            <p class="text-xs text-slate-300">16700 Cherang Ruku, Pasir Puteh, Kelantan • Kod: DEA4288</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4 bg-white text-sm">
+                        <div class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <div>
+                                <span class="text-[10px] font-mono font-bold text-slate-400 uppercase block">NAMA PROGRAM / AKTIVITI</span>
+                                <p id="prev-opr-title" class="font-extrabold text-blueprint-900 text-sm mt-0.5">-</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-mono font-bold text-slate-400 uppercase block">KATEGORI &amp; TARIKH</span>
+                                <p id="prev-opr-meta" class="font-semibold text-slate-700 text-xs mt-0.5">-</p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <span class="text-[10px] font-mono font-bold text-slate-400 uppercase block">KUMPULAN SASARAN &amp; LOKASI</span>
+                                <p id="prev-opr-target" class="font-semibold text-slate-700 text-xs mt-0.5">-</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                            <span class="text-[10px] font-mono font-bold text-crestgold-600 uppercase block mb-1">IMPAK &amp; RUMUSAN PELAKSANAAN PROGRAM</span>
+                            <p id="prev-opr-impact" class="text-xs sm:text-sm text-slate-800 leading-relaxed">-</p>
+                        </div>
+
+                        <!-- Kemaskini Pautan Drive Terus -->
+                        <form onsubmit="updateSingleOprLink(event)" class="pt-3 border-t border-slate-200 space-y-2">
+                            <input type="hidden" id="prev-opr-id">
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase">Pautan Fail OPR Google Drive:</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="url" id="prev-opr-url" required class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shrink-0">Kemaskini Link</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 shrink-0">
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-blueprint-900 border border-slate-300 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i data-lucide="printer" class="w-4 h-4 text-royal-600"></i>
+                    <span>Cetak Ringkasan OPR</span>
+                </button>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('opr-preview-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
+                    <a id="prev-opr-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-bold flex items-center gap-1.5">
+                        <span>Buka Fail OPR (Drive)</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFIKASI TOAST (GANTI ALERT / CONFIRM)                              -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-blueprint-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-royal-500/40 flex items-center gap-3 max-w-sm">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-extrabold text-white">Berjaya!</p>
+                <p id="toast-msg" class="text-xs text-slate-300 mt-0.5">Maklumat telah dikemaskini.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIK PORTAL & 5 PAUTAN RASMI GOOGLE DRIVE                 -->
+    <!-- ===================================================================== -->
+    <script>
+        // -------------------------------------------------------------------
+        // 0A. SAFE STORAGE (ELAK RALAT DI GOOGLE SITES IFRAME & MOD PRIVASI)
+        // -------------------------------------------------------------------
+        const inMemoryStore = {};
+        const SafeStorage = {
+            getItem(key) {
+                try {
+                    const val = window.localStorage.getItem(key);
+                    return val !== null ? val : (key in inMemoryStore ? inMemoryStore[key] : null);
+                } catch (e) {
+                    return key in inMemoryStore ? inMemoryStore[key] : null;
+                }
+            },
+            setItem(key, value) {
+                inMemoryStore[key] = value;
+                try {
+                    window.localStorage.setItem(key, value);
+                } catch (e) {
+                    // Sandaran memori sementara digunakan jika iframe menyekat localStorage
+                }
+            },
+            removeItem(key) {
+                delete inMemoryStore[key];
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {
+                    // Abaikan ralat akses storage dalam sandbox
+                }
+            }
+        };
+
+        // -------------------------------------------------------------------
+        // 0B. LENCANA RASMI SMK CHERANG RUKU (SELF-CONTAINED SVG DATA URI)
+        // -------------------------------------------------------------------
+        const SMKCR_CREST_SVG = `<svg viewBox="0 0 260 225" xmlns="http://www.w3.org/2000/svg" width="260" height="225">
+            <path d="M130 8 C144 8 153 18 161 36 L205 142 L238 142 C245 142 248 148 245 156 L228 196 C225 202 220 205 213 205 L203 205 L197 216 L63 216 L57 205 L47 205 C40 205 35 202 32 196 L15 156 C12 148 15 142 22 142 L55 142 L99 36 C107 18 116 8 130 8 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M58 148 L24 148 L38 188 L64 188 Z" fill="#DC2626" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M202 148 L236 148 L222 188 L196 188 Z" fill="#DC2626" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+            <text x="43" y="174" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#0F172A" text-anchor="middle">19</text>
+            <text x="217" y="174" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#0F172A" text-anchor="middle">90</text>
+            <path d="M130 14 C140 14 148 23 155 40 L203 154 C208 167 200 180 185 180 L75 180 C60 180 52 167 57 154 L105 40 C112 23 120 14 130 14 Z" fill="#0284C7" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="130,27 153,39 130,48 107,39" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M111 50 Q130 66 149 50 L145 56 Q130 70 115 56 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <path d="M113 66 L122 66 L122 82 L113 82 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <path d="M126 62 L134 62 L134 82 L126 82 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <path d="M138 66 L147 66 L147 82 L138 82 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <rect x="93" y="83" width="74" height="14" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.2"/>
+            <text x="130" y="93" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" fill="#0F172A" text-anchor="middle">BERDISIPLIN</text>
+            <rect x="88" y="97" width="84" height="14" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.2"/>
+            <text x="130" y="107" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" fill="#0F172A" text-anchor="middle">BERUSAHA</text>
+            <rect x="83" y="111" width="94" height="14" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.2"/>
+            <text x="130" y="121" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" fill="#0F172A" text-anchor="middle">BERBAKTI</text>
+            <rect x="115" y="126" width="30" height="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+            <line x1="121" y1="126" x2="121" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <line x1="127" y1="126" x2="127" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <line x1="133" y1="126" x2="133" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <line x1="139" y1="126" x2="139" y2="150" stroke="#0F172A" stroke-width="1.8"/>
+            <polygon points="115,150 145,150 130,171" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="125,164 135,164 130,171" fill="#0F172A"/>
+            <g transform="translate(82, 146)">
+                <path d="M0 -18 C5 -10 6 -3 0 4 C-6 -3 -5 -10 0 -18 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.6"/>
+                <path d="M-2 -6 C-12 -11 -16 -3 -9 3 C-5 5 -2 2 -2 -6 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.6"/>
+                <path d="M2 -6 C12 -11 16 -3 9 3 C5 5 2 2 2 -6 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.6"/>
+                <circle cx="0" cy="-3" r="3" fill="#FACC15" stroke="#0F172A" stroke-width="1.2"/>
+                <path d="M-11 6 Q0 17 11 6 Q0 12 -11 6 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(178, 147)">
+                <circle cx="0" cy="0" r="14" fill="#EAB308" stroke="#0F172A" stroke-width="2"/>
+                <path d="M-11 -6 Q0 2 11 -6 M-13 3 Q0 10 13 3 M-6 -12 Q2 0 -6 12 M6 -12 Q-2 0 6 12" fill="none" stroke="#0F172A" stroke-width="1.3"/>
+            </g>
+            <polygon points="57,184 203,184 195,210 65,210" fill="#FDE047" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+            <text x="130" y="201" font-family="Arial, sans-serif" font-weight="900" font-size="10.2" fill="#0F172A" text-anchor="middle" letter-spacing="0.2">SEK MEN. KEB. CHERANG RUKU</text>
+        </svg>`;
+
+        const DEFAULT_CREST_DATA_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(SMKCR_CREST_SVG);
+
+        function handleLogoFallback(imgEl) {
+            imgEl.onerror = null;
+            imgEl.src = DEFAULT_CREST_DATA_URI;
+        }
+
+        // -------------------------------------------------------------------
+        // 0C. 5 PAUTAN RASMI GOOGLE DRIVE PANITIA RBT SMK CHERANG RUKU
+        // -------------------------------------------------------------------
+        const DRIVE_LINKS = {
+            DSKP: 'https://drive.google.com/drive/folders/1RfLqzoA-1mEsTRsVg5DgyL5UUom5zdk8',
+            RPT: 'https://drive.google.com/drive/folders/1fpoyReSIx1nIfOuS-htBy3kRR_rk6IgW',
+            BANK_SOALAN: 'https://drive.google.com/drive/folders/1cWHGoVqeMzK1d5MGTjVXRilOyb7BvG8f',
+            MINIT_MESYUARAT: 'https://drive.google.com/drive/folders/1OqVNhVFwglEVSk08yWi8_g71cAClTeaO',
+            OPR_RBT: 'https://drive.google.com/drive/folders/1_Ett5JK5RVO79_C7z_kfIbX4qAylm9bh'
+        };
+
+        // Kunci Penyimpanan SafeStorage v7 (Sesi Persekolahan 2027)
+        const STORAGE_KEYS = {
+            SCHOOL: 'smkcr_rbt_portal_v7_school',
+            ORG: 'smkcr_rbt_portal_v7_org',
+            DSKP: 'smkcr_rbt_portal_v7_dskp',
+            QUESTIONS: 'smkcr_rbt_portal_v7_questions',
+            MINUTES: 'smkcr_rbt_portal_v7_minutes',
+            OPR_LIST: 'smkcr_rbt_portal_v7_opr_list',
+            OPR_FOLDER: 'smkcr_rbt_portal_v7_opr_folder'
+        };
+
+        // -------------------------------------------------------------------
+        // DATA LALAI (DEFAULT DATA) SMK CHERANG RUKU SESI 2027
+        // -------------------------------------------------------------------
+        const defaultSchool = {
+            name: 'SMK CHERANG RUKU',
+            motto: 'BERDISIPLIN • BERUSAHA • BERBAKTI',
+            code: '16700 Cherang Ruku, Pasir Puteh, Kelantan • Kod: DEA4288',
+            session: 'SESI PERSEKOLAHAN 2027',
+            customLogo: ''
+        };
+
+        const defaultOrg = {
+            pengetua: 'Tn. Hj. Zulkifli bin Abdul Rahman',
+            pk1: 'Pn. Hjh. Noraini binti Mohd Yusof',
+            gkmp: 'En. Kamarul Zaman bin Hashim',
+            kp: 'Cikgu Ahmad Firdaus bin Razak',
+            su: 'Cikgu Nurul Aina binti Zulkifli',
+            bendahari: 'Cikgu Siti Aminah binti Ismail',
+            t1: 'Cikgu Rajesh Kumar a/l Subramaniam',
+            t2: 'Cikgu Lim Wei Jie',
+            t3: 'Cikgu Farah Diana binti Omar',
+            bengkel: 'Cikgu Mohd Hafiz bin Ramli'
+        };
+
+        const defaultDskpRpt = [
+            {
+                id: 'dskp-t1',
+                form: 't1',
+                formLabel: 'Tingkatan 1',
+                docType: 'DSKP',
+                title: 'DSKP KSSM RBT Tingkatan 1 (BPK KPM)',
+                subtitle: 'Dokumen Standard Kurikulum & Pentaksiran Rasmi',
+                driveUrl: DRIVE_LINKS.DSKP,
+                chapters: [
+                    'Bab 1: Pengenalan kepada Reka Bentuk dan Teknologi (Elemen, Prinsip & Etika)',
+                    'Bab 2: Pengurusan Projek (Perancangan Projek Brief & Pengiraan Bajet/Kos)',
+                    'Bab 3: Proses Reka Bentuk (Projek Brief & Kriteria Pertimbangan Utama)',
+                    'Bab 4: Lakaran (Lakaran Piktorial: Oblik, Isometrik, Perspektif & Rendering)',
+                    'Bab 5: Aplikasi Teknologi (5.1 Reka Bentuk Sistem Fertigasi & 5.2 Reka Bentuk Fesyen)'
+                ]
+            },
+            {
+                id: 'rpt-t1',
+                form: 't1',
+                formLabel: 'Tingkatan 1',
+                docType: 'RPT',
+                title: 'RPT RBT Tingkatan 1 Sesi 2027 (Lengkap 42 Minggu)',
+                subtitle: 'Rancangan Pengajaran Tahunan Sesi 2027 & Penjajaran Cuti Persekolahan',
+                driveUrl: DRIVE_LINKS.RPT,
+                chapters: [
+                    'Minggu 1–6: Pengenalan RBT & Kepentingan Reka Bentuk',
+                    'Minggu 7–14: Pengurusan Projek & Pembentukan Kumpulan Kerja',
+                    'Minggu 15–22: Lakaran Piktorial & Penambahbaikan Lakaran',
+                    'Minggu 23–32: Aplikasi Teknologi — Sistem Fertigasi (Jejari & Gegelang)',
+                    'Minggu 33–42: Aplikasi Teknologi — Reka Bentuk Fesyen & UASA'
+                ]
+            },
+            {
+                id: 'dskp-t2',
+                form: 't2',
+                formLabel: 'Tingkatan 2',
+                docType: 'DSKP',
+                title: 'DSKP KSSM RBT Tingkatan 2 (BPK KPM)',
+                subtitle: 'Dokumen Standard Kurikulum & Pentaksiran Rasmi',
+                driveUrl: DRIVE_LINKS.DSKP,
+                chapters: [
+                    'Bab 1: Penyelesaian Masalah Secara Inventif (Analisis Fungsi & Percanggahan Fizikal)',
+                    'Bab 2: Aplikasi Teknologi — 2.1 Teknologi Pembuatan (Konvensional, Moden, Acuan & 3D)',
+                    'Bab 2.2: Reka Bentuk Mekanikal (Gear, Takal, Tuas, Pautan & Gajet Mekanikal)',
+                    'Bab 2.3: Reka Bentuk Elektrik & 2.4 Reka Bentuk Elektronik (Mikropengawal)',
+                    'Bab 2.5: Reka Bentuk Akuaponik & 2.6 Reka Bentuk Makanan'
+                ]
+            },
+            {
+                id: 'rpt-t2',
+                form: 't2',
+                formLabel: 'Tingkatan 2',
+                docType: 'RPT',
+                title: 'RPT RBT Tingkatan 2 Sesi 2027 (Lengkap 42 Minggu)',
+                subtitle: 'Rancangan Pengajaran Tahunan Sesi 2027 & Panduan Amali Bengkel',
+                driveUrl: DRIVE_LINKS.RPT,
+                chapters: [
+                    'Minggu 1–6: Penyelesaian Masalah Secara Inventif (TRIZ Asas)',
+                    'Minggu 7–15: Teknologi Pembuatan (Tuangan Plaster/Epoksi & Pen 3D)',
+                    'Minggu 16–24: Reka Bentuk Mekanikal, Elektrik & Elektronik (Arduino/Micro:bit)',
+                    'Minggu 25–34: Reka Bentuk Sistem Akuaponik (Raft, Ebb & Flow, NFT)',
+                    'Minggu 35–42: Reka Bentuk Makanan & Pembungkusan serta UASA'
+                ]
+            },
+            {
+                id: 'dskp-t3',
+                form: 't3',
+                formLabel: 'Tingkatan 3',
+                docType: 'DSKP',
+                title: 'DSKP KSSM RBT Tingkatan 3 (BPK KPM)',
+                subtitle: 'Dokumen Standard Kurikulum & Pentaksiran Rasmi',
+                driveUrl: DRIVE_LINKS.DSKP,
+                chapters: [
+                    'Bab 1: Aplikasi Teknologi — 1.1 Reka Bentuk Mekatronik (Sistem Mekanikal, Elektrik, Elektronik & Kawalan)',
+                    'Bab 2: Pembangunan Produk (Penghasilan Produk Berfungsi & Dokumentasi Laporan Projek)',
+                    'Bab 2.1: Kajian Keperluan Pelanggan, Projek Brief & Penjanaan Idea',
+                    'Bab 2.2: Lakaran Kerja, Jadual Kerja, Pengiraan Kos & Penghasilan Produk',
+                    'Bab 3: Reka Bentuk dalam Perniagaan (Pemasaran, Pengiklanan & Hak Cipta)'
+                ]
+            },
+            {
+                id: 'rpt-t3',
+                form: 't3',
+                formLabel: 'Tingkatan 3',
+                docType: 'RPT',
+                title: 'RPT RBT Tingkatan 3 Sesi 2027 (Lengkap 42 Minggu)',
+                subtitle: 'Pelan Pelaksanaan Projek Penghasilan Produk & UASA Sesi 2027',
+                driveUrl: DRIVE_LINKS.RPT,
+                chapters: [
+                    'Minggu 1–8: Reka Bentuk Mekatronik & Pengubahsuaian Kereta Kawalan Jauh',
+                    'Minggu 9–18: Pembangunan Produk — Kajian Pelanggan, Lakaran 3D & Lukisan Kerja',
+                    'Minggu 19–30: Amali Bengkel — Penghasilan Produk Berfungsi & Pengujian',
+                    'Minggu 31–36: Penulisan Dokumentasi Laporan Projek & Pembentangan PBD',
+                    'Minggu 37–42: Reka Bentuk dalam Perniagaan & Ujian Akhir Sesi Akademik (UASA)'
+                ]
+            }
+        ];
+
+        const defaultQuestions = [
+            {
+                id: 'q1',
+                title: 'Kertas Peperiksaan UASA RBT Tingkatan 1 Sesi 2027 (Set 1)',
+                form: 'Tingkatan 1',
+                type: 'UASA / Akhir Sesi',
+                desc: 'Lengkap Bahagian A (10 Obj), Bahagian B (40m) & Bahagian C (20m) bersama JSU.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q2',
+                title: 'Modul Latihan Topikal KBAT: Sistem Fertigasi & Fesyen',
+                form: 'Tingkatan 1',
+                type: 'Latihan Topikal & KBAT',
+                desc: 'Soalan berstruktur berfokuskan lakaran sistem fertigasi dan elemen fesyen.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q3',
+                title: 'Skema Jawapan & Rubrik Pentaksiran PBD Tingkatan 1 (2027)',
+                form: 'Tingkatan 1',
+                type: 'Skema Jawapan & Rubrik PBD',
+                desc: 'Panduan penskoran TP1–TP6 bagi lakaran piktorial dan projek fertigasi.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q4',
+                title: 'Kertas Peperiksaan UASA RBT Tingkatan 2 Sesi 2027 (Set Rasmi)',
+                form: 'Tingkatan 2',
+                type: 'UASA / Akhir Sesi',
+                desc: 'Merangkumi TRIZ, Pembuatan, Mekanikal, Elektronik, Akuaponik & Makanan.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q5',
+                title: 'Ujian Pertengahan Sesi Akademik (UPSA) Tingkatan 2 (2027)',
+                form: 'Tingkatan 2',
+                type: 'Ujian Pertengahan Sesi',
+                desc: 'Fokus Bab 1 (Inventif), Bab 2.1 (Pembuatan) & Bab 2.2 (Mekanikal).',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q6',
+                title: 'Latihan Pengukuhan Elektronik & Akuaponik T2',
+                form: 'Tingkatan 2',
+                type: 'Latihan Topikal & KBAT',
+                desc: 'Latihan rajah blok mikropengawal serta perbandingan model akuaponik.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q7',
+                title: 'Kertas Peperiksaan UASA RBT Tingkatan 3 Sesi 2027 + Skema',
+                form: 'Tingkatan 3',
+                type: 'UASA / Akhir Sesi',
+                desc: 'Soalan berformat LPM terkini merangkumi Mekatronik, Produk & Pemasaran.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q8',
+                title: 'Rubrik Pemarkahan Projek Penghasilan Produk T3 (2027)',
+                form: 'Tingkatan 3',
+                type: 'Skema Jawapan & Rubrik PBD',
+                desc: 'Borang pentaksiran dokumentasi projek bertulis & produk berfungsi.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            },
+            {
+                id: 'q9',
+                title: 'Ujian Pertengahan Sesi Akademik (UPSA) Tingkatan 3 (2027)',
+                form: 'Tingkatan 3',
+                type: 'Ujian Pertengahan Sesi',
+                desc: 'Soalan berfokus Bab 1 Mekatronik & Bab 2 Pembangunan Produk.',
+                url: DRIVE_LINKS.BANK_SOALAN
+            }
+        ];
+
+        const defaultMinutes = [
+            {
+                id: 'm1',
+                title: 'Minit Mesyuarat Panitia RBT Bil. 1/2027',
+                date: '2027-01-13',
+                category: 'Mesyuarat Panitia',
+                url: DRIVE_LINKS.MINIT_MESYUARAT,
+                notes: 'Disahkan • Penyelarasan DSKP/RPT T1–T3 Sesi 2027, agihan jadual bengkel khas & perancangan program STEM.'
+            },
+            {
+                id: 'm2',
+                title: 'Minit Mesyuarat Panitia RBT Bil. 2/2027 & Kewangan PCG',
+                date: '2027-04-14',
+                category: 'Kewangan PCG',
+                url: DRIVE_LINKS.MINIT_MESYUARAT,
+                notes: 'Kelulusan perolehan bahan habis guna amali Tingkatan 1, 2 & kit mikropengawal T3 Sesi 2027.'
+            },
+            {
+                id: 'm3',
+                title: 'Minit Taklimat Penyelarasan Projek Penghasilan Produk Tingkatan 3 (2027)',
+                date: '2027-05-19',
+                category: 'Taklimat Projek T3',
+                url: DRIVE_LINKS.MINIT_MESYUARAT,
+                notes: 'Penetapan garis masa penghasilan produk berfungsi, format dokumentasi & rubrik PBD Sesi 2027.'
+            },
+            {
+                id: 'm4',
+                title: 'Minit Dialog Prestasi PBD & Analisis UASA Pertengahan Tahun 2027',
+                date: '2027-07-21',
+                category: 'Dialog Prestasi PBD',
+                url: DRIVE_LINKS.MINIT_MESYUARAT,
+                notes: 'Intervensi murid TP2/TP3 dan pemantapan teknik menjawab Bahagian B & C UASA 2027.'
+            }
+        ];
+
+        const defaultOprFolder = DRIVE_LINKS.OPR_RBT;
+
+        const defaultOprList = [
+            {
+                id: 'opr1',
+                title: 'Bengkel Pemantapan Pengaturcaraan Arduino & Pencetak 3D (PLC Guru 2027)',
+                category: 'Bengkel & PLC Guru',
+                date: '2027-02-17',
+                target: 'Semua Guru Panitia RBT • Bengkel Elektronik & Mekatronik',
+                url: DRIVE_LINKS.OPR_RBT,
+                impact: '100% guru RBT berjaya menguasai penyambungan penderia Arduino Uno serta proses cetakan model 3D Tinkercad bagi persediaan amali Tingkatan 2 dan Tingkatan 3 Sesi 2027.'
+            },
+            {
+                id: 'opr2',
+                title: 'Amali Pemasangan Sistem Fertigasi Jejari & Gegelang Tingkatan 1 (2027)',
+                category: 'Kurikulum & PdP',
+                date: '2027-05-11',
+                target: '145 Murid Tingkatan 1 • Tapak Pertanian RBT SMK Cherang Ruku',
+                url: DRIVE_LINKS.OPR_RBT,
+                impact: 'Murid berjaya memasang sistem pengairan titis secara berkumpulan dengan 92% mencapai Tahap Penguasaan TP4 hingga TP6 dalam pentaksiran PBD Sesi 2027.'
+            },
+            {
+                id: 'opr3',
+                title: 'Pertandingan Inovasi Gajet Mekanikal & Pameran Produk T3 (Minggu STEM 2027)',
+                category: 'Minggu STEM & Inovasi',
+                date: '2027-08-18',
+                target: 'Murid Tingkatan 2 & Tingkatan 3 • Dewan Terbuka SMK Cherang Ruku',
+                url: DRIVE_LINKS.OPR_RBT,
+                impact: 'Sebanyak 28 prototaip produk berfungsi berjaya dipamerkan dan 3 pasukan terbaik dipilih mewakili sekolah ke Karnival STEM PPD Pasir Puteh 2027.'
+            },
+            {
+                id: 'opr4',
+                title: 'Gotong-Royong Perdana & Audit Keselamatan Bengkel Amalan 5S (2027)',
+                category: 'Pengurusan & 5S Bengkel',
+                date: '2027-09-23',
+                target: 'AJK Bengkel & Pengawas Bengkel RBT • Bengkel 01, 02 & 03',
+                url: DRIVE_LINKS.OPR_RBT,
+                impact: 'Semua panel alatan tangan dilabel semula mengikut zon warna, laluan kecemasan dikemas kini, dan peti pertolongan cemas dilengkapkan sepenuhnya untuk Sesi 2027.'
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // PEMUATAN DATA SELAMAT MELALUI SafeStorage
+        // -------------------------------------------------------------------
+        function loadSavedData(key, fallbackValue) {
+            try {
+                const raw = SafeStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallbackValue;
+            } catch (e) {
+                return fallbackValue;
+            }
+        }
+
+        let schoolData = loadSavedData(STORAGE_KEYS.SCHOOL, { ...defaultSchool });
+        let orgData = loadSavedData(STORAGE_KEYS.ORG, { ...defaultOrg });
+        let dskpData = loadSavedData(STORAGE_KEYS.DSKP, JSON.parse(JSON.stringify(defaultDskpRpt)));
+        let questionsData = loadSavedData(STORAGE_KEYS.QUESTIONS, JSON.parse(JSON.stringify(defaultQuestions)));
+        let minutesData = loadSavedData(STORAGE_KEYS.MINUTES, JSON.parse(JSON.stringify(defaultMinutes)));
+        let oprListData = loadSavedData(STORAGE_KEYS.OPR_LIST, JSON.parse(JSON.stringify(defaultOprList)));
+        let oprMasterFolderUrl = SafeStorage.getItem(STORAGE_KEYS.OPR_FOLDER) || defaultOprFolder;
+        let tempUploadedLogoDataUrl = '';
+
+        // -------------------------------------------------------------------
+        // 1. RENDER & SUNTING INFO & LOGO SEKOLAH (SELF-CONTAINED SVG DATA URI)
+        // -------------------------------------------------------------------
+        function applyLogoToAllSlots(srcUrl) {
+            const finalSrc = srcUrl || DEFAULT_CREST_DATA_URI;
+            document.querySelectorAll('[data-crest-slot]').forEach(slot => {
+                slot.innerHTML = `<img src="${finalSrc}" alt="Logo Rasmi ${schoolData.name}" class="school-logo-img w-full h-full object-contain" onerror="handleLogoFallback(this)">`;
+            });
+        }
+
+        function renderSchoolInfo() {
+            document.querySelectorAll('.nav-school-title').forEach(el => el.textContent = schoolData.name);
+            document.querySelectorAll('.org-school-label').forEach(el => el.textContent = schoolData.name);
+            document.getElementById('nav-school-subtitle').textContent = `${schoolData.motto} | PPD Pasir Puteh, Kelantan`;
+            document.getElementById('hero-school-name').textContent = schoolData.name;
+            document.getElementById('hero-school-motto').textContent = `“${schoolData.motto}”`;
+            document.getElementById('hero-school-code').textContent = schoolData.code;
+            document.getElementById('hero-session-badge').textContent = schoolData.session;
+            document.getElementById('footer-school-name').textContent = `Portal Digital Panitia RBT • ${schoolData.name}`;
+
+            applyLogoToAllSlots(schoolData.customLogo || DEFAULT_CREST_DATA_URI);
+        }
+
+        function openSchoolModal() {
+            tempUploadedLogoDataUrl = '';
+            document.getElementById('input-school-name').value = schoolData.name;
+            document.getElementById('input-school-motto').value = schoolData.motto;
+            document.getElementById('input-school-code').value = schoolData.code;
+            document.getElementById('input-school-session').value = schoolData.session;
+            document.getElementById('input-school-logo').value = '';
+            document.getElementById('school-modal').classList.remove('hidden');
+        }
+
+        function previewUploadedLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                tempUploadedLogoDataUrl = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveSchoolInfo(e) {
+            e.preventDefault();
+            schoolData = {
+                name: document.getElementById('input-school-name').value.trim(),
+                motto: document.getElementById('input-school-motto').value.trim(),
+                code: document.getElementById('input-school-code').value.trim(),
+                session: document.getElementById('input-school-session').value.trim(),
+                customLogo: tempUploadedLogoDataUrl || schoolData.customLogo || ''
+            };
+            SafeStorage.setItem(STORAGE_KEYS.SCHOOL, JSON.stringify(schoolData));
+            renderSchoolInfo();
+            closeModal('school-modal');
+            showToast('Info & Logo Disimpan', `Maklumat rasmi ${schoolData.name} telah dikemaskini.`);
+        }
+
+        // -------------------------------------------------------------------
+        // 2. RENDER & SUNTING CARTA ORGANISASI
+        // -------------------------------------------------------------------
+        function renderOrgChart() {
+            document.getElementById('org-pengetua').textContent = orgData.pengetua;
+            document.getElementById('org-pk1').textContent = orgData.pk1;
+            document.getElementById('org-gkmp').textContent = orgData.gkmp;
+            document.getElementById('org-kp').textContent = orgData.kp;
+            document.getElementById('org-su').textContent = orgData.su;
+            document.getElementById('org-bendahari').textContent = orgData.bendahari;
+            document.getElementById('org-t1').textContent = orgData.t1;
+            document.getElementById('org-t2').textContent = orgData.t2;
+            document.getElementById('org-t3').textContent = orgData.t3;
+            document.getElementById('org-bengkel').textContent = orgData.bengkel;
+        }
+
+        function openOrgModal() {
+            document.getElementById('in-org-pengetua').value = orgData.pengetua;
+            document.getElementById('in-org-pk1').value = orgData.pk1;
+            document.getElementById('in-org-gkmp').value = orgData.gkmp;
+            document.getElementById('in-org-kp').value = orgData.kp;
+            document.getElementById('in-org-su').value = orgData.su;
+            document.getElementById('in-org-bendahari').value = orgData.bendahari;
+            document.getElementById('in-org-t1').value = orgData.t1;
+            document.getElementById('in-org-t2').value = orgData.t2;
+            document.getElementById('in-org-t3').value = orgData.t3;
+            document.getElementById('in-org-bengkel').value = orgData.bengkel;
+            document.getElementById('org-modal').classList.remove('hidden');
+        }
+
+        function saveOrgInfo(e) {
+            e.preventDefault();
+            orgData = {
+                pengetua: document.getElementById('in-org-pengetua').value.trim(),
+                pk1: document.getElementById('in-org-pk1').value.trim(),
+                gkmp: document.getElementById('in-org-gkmp').value.trim(),
+                kp: document.getElementById('in-org-kp').value.trim(),
+                su: document.getElementById('in-org-su').value.trim(),
+                bendahari: document.getElementById('in-org-bendahari').value.trim(),
+                t1: document.getElementById('in-org-t1').value.trim(),
+                t2: document.getElementById('in-org-t2').value.trim(),
+                t3: document.getElementById('in-org-t3').value.trim(),
+                bengkel: document.getElementById('in-org-bengkel').value.trim()
+            };
+            SafeStorage.setItem(STORAGE_KEYS.ORG, JSON.stringify(orgData));
+            renderOrgChart();
+            closeModal('org-modal');
+            showToast('Carta Organisasi Dikemaskini', 'Senarai jawatankuasa Panitia RBT SMK Cherang Ruku telah disimpan.');
+        }
+
+        // -------------------------------------------------------------------
+        // 3. RENDER & PAUTAN DRIVE DSKP & RPT (T1, T2, T3)
+        // -------------------------------------------------------------------
+        let activeDskpForm = 't1';
+
+        function renderDskpRpt() {
+            const grid = document.getElementById('dskp-rpt-grid');
+            const filtered = activeDskpForm === 'semua'
+                ? dskpData
+                : dskpData.filter(item => item.form === activeDskpForm);
+
+            grid.innerHTML = '';
+
+            filtered.forEach(item => {
+                const isDskp = item.docType === 'DSKP';
+                const badgeStyle = isDskp
+                    ? 'bg-sky-50 text-royal-700 border-sky-200'
+                    : 'bg-amber-50 text-crestgold-600 border-amber-200';
+                const accentBorder = isDskp ? 'border-l-4 border-l-royal-600' : 'border-l-4 border-l-crestgold-400';
+
+                const card = document.createElement('div');
+                card.className = `bg-slate-50/70 rounded-2xl p-6 border border-slate-200 ${accentBorder} shadow-sm hover:shadow-md transition flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border ${badgeStyle}">${item.docType} • ${item.formLabel}</span>
+                            <span class="text-[11px] font-mono text-slate-400">KSSM RBT</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-blueprint-900">${item.title}</h3>
+                        <p class="text-xs text-slate-600 mt-1">${item.subtitle}</p>
+
+                        <div class="mt-4 p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                            <p class="text-[11px] font-mono font-bold text-slate-400 uppercase">Sorotan Kandungan Utama:</p>
+                            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+                                ${item.chapters.slice(0, 3).map(ch => `<li class="truncate">${ch}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="mt-3 flex items-center gap-2 text-[11px] font-mono text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg truncate">
+                            <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-royal-600 shrink-0"></i>
+                            <span class="truncate">${item.driveUrl}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-2">
+                        <button onclick="openSyllabusModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-blueprint-900 border border-slate-300 text-xs font-bold transition flex items-center gap-1.5">
+                            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-royal-600"></i>
+                            <span>Lihat Kandungan Silibus</span>
+                        </button>
+
+                        <button onclick="openSyllabusModal('${item.id}', true)" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-crestgold-600 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                            <span>Sunting Link</span>
+                        </button>
+
+                        <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[150px] px-4 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                            <span>Buka Google Drive</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            refreshLucideIcons();
+        }
+
+        document.querySelectorAll('.dskp-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.dskp-tab-btn').forEach(b => {
+                    b.classList.remove('bg-blueprint-900', 'text-white', 'shadow', 'font-extrabold');
+                    b.classList.add('text-slate-600', 'font-bold');
+                });
+                btn.classList.remove('text-slate-600', 'font-bold');
+                btn.classList.add('bg-blueprint-900', 'text-white', 'shadow', 'font-extrabold');
+
+                activeDskpForm = btn.getAttribute('data-form');
+                renderDskpRpt();
+            });
+        });
+
+        function openSyllabusModal(docId, focusInput = false) {
+            const doc = dskpData.find(d => d.id === docId);
+            if (!doc) return;
+
+            document.getElementById('syl-doc-id').value = doc.id;
+            document.getElementById('syl-modal-badge').textContent = `${doc.docType} • ${doc.formLabel}`;
+            document.getElementById('syl-modal-title').textContent = doc.title;
+            document.getElementById('syl-drive-url').value = doc.driveUrl;
+
+            const ul = document.getElementById('syl-modal-chapters');
+            ul.innerHTML = doc.chapters.map(ch => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-royal-600 shrink-0 mt-0.5"></i>
+                    <span>${ch}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('syllabus-modal').classList.remove('hidden');
+            refreshLucideIcons();
+
+            if (focusInput) {
+                setTimeout(() => document.getElementById('syl-drive-url').focus(), 100);
+            }
+        }
+
+        function saveDskpLink(e) {
+            e.preventDefault();
+            const docId = document.getElementById('syl-doc-id').value;
+            const newUrl = document.getElementById('syl-drive-url').value.trim();
+
+            const idx = dskpData.findIndex(d => d.id === docId);
+            if (idx !== -1) {
+                dskpData[idx].driveUrl = newUrl;
+                SafeStorage.setItem(STORAGE_KEYS.DSKP, JSON.stringify(dskpData));
+                renderDskpRpt();
+                closeModal('syllabus-modal');
+                showToast('Pautan Drive Dikemaskini', `URL Google Drive bagi ${dskpData[idx].title} telah disimpan.`);
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 4. BANK SOALAN RBT (T1, T2, T3)
+        // -------------------------------------------------------------------
+        function renderQuestions() {
+            const query = document.getElementById('q-search').value.toLowerCase().trim();
+            const formFilter = document.getElementById('q-filter-form').value;
+            const typeFilter = document.getElementById('q-filter-type').value;
+
+            const filtered = questionsData.filter(q => {
+                const matchForm = formFilter === 'semua' || q.form === formFilter;
+                const matchType = typeFilter === 'semua' || q.type === typeFilter;
+                const matchText = q.title.toLowerCase().includes(query) || q.desc.toLowerCase().includes(query);
+                return matchForm && matchType && matchText;
+            });
+
+            const grid = document.getElementById('questions-grid');
+            const emptyBox = document.getElementById('questions-empty');
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyBox.classList.remove('hidden');
+            } else {
+                emptyBox.classList.add('hidden');
+                filtered.forEach(q => {
+                    let formBadge = 'bg-cyan-50 text-royal-700 border-cyan-200';
+                    if (q.form === 'Tingkatan 2') formBadge = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                    if (q.form === 'Tingkatan 3') formBadge = 'bg-amber-50 text-crestgold-600 border-amber-200';
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-royal-400 transition flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${formBadge}">${q.form}</span>
+                                <span class="font-mono text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded-md">${q.type}</span>
+                            </div>
+                            <h3 class="font-bold text-blueprint-900 text-base leading-snug">${q.title}</h3>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${q.desc || 'Koleksi pentaksiran RBT KSSM.'}</p>
+                        </div>
+
+                        <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2">
+                            <a href="${q.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-blueprint-900 hover:bg-royal-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <span>Buka Google Drive</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                            <button onclick="copyLinkToClipboard('${q.url.replace(/'/g, "\\'")}')" title="Salin Pautan" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteQuestion('${q.id}')" title="Padam Rekod" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                refreshLucideIcons();
+            }
+        }
+
+        document.getElementById('q-search').addEventListener('input', renderQuestions);
+        document.getElementById('q-filter-form').addEventListener('change', renderQuestions);
+        document.getElementById('q-filter-type').addEventListener('change', renderQuestions);
+
+        function openQuestionModal() {
+            document.getElementById('q-in-url').value = DRIVE_LINKS.BANK_SOALAN;
+            document.getElementById('question-modal').classList.remove('hidden');
+        }
+
+        function handleAddQuestion(e) {
+            e.preventDefault();
+            const newQ = {
+                id: 'q_' + Date.now(),
+                title: document.getElementById('q-in-title').value.trim(),
+                form: document.getElementById('q-in-form').value,
+                type: document.getElementById('q-in-type').value,
+                url: document.getElementById('q-in-url').value.trim(),
+                desc: document.getElementById('q-in-desc').value.trim()
+            };
+            questionsData.unshift(newQ);
+            SafeStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(questionsData));
+            renderQuestions();
+            e.target.reset();
+            closeModal('question-modal');
+            showToast('Set Soalan Didaftarkan', 'Pautan Google Drive bank soalan berjaya disimpan.');
+        }
+
+        function deleteQuestion(id) {
+            questionsData = questionsData.filter(q => q.id !== id);
+            SafeStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(questionsData));
+            renderQuestions();
+            showToast('Rekod Dipadam', 'Set soalan telah dikeluarkan daripada senarai.');
+        }
+
+        // -------------------------------------------------------------------
+        // 5. MINIT MESYUARAT PANITIA (PAUTAN GOOGLE DRIVE)
+        // -------------------------------------------------------------------
+        function renderMinutes() {
+            const catFilter = document.getElementById('min-filter-cat').value;
+            const listEl = document.getElementById('minutes-list');
+
+            const filtered = catFilter === 'semua'
+                ? minutesData
+                : minutesData.filter(m => m.category === catFilter);
+
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 border border-dashed border-slate-300 text-center">
+                        <p class="font-bold text-slate-700 text-sm">Tiada rekod minit mesyuarat dalam kategori ini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(m => {
+                let catBadge = 'bg-blue-50 text-blue-700 border-blue-200';
+                if (m.category === 'Kewangan PCG') catBadge = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                if (m.category === 'Dialog Prestasi PBD') catBadge = 'bg-purple-50 text-purple-700 border-purple-200';
+                if (m.category === 'Taklimat Projek T3') catBadge = 'bg-amber-50 text-crestgold-600 border-amber-200';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-royal-400 transition';
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div class="space-y-1.5 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${catBadge}">${m.category}</span>
+                                <span class="font-mono text-xs text-slate-500 flex items-center gap-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${m.date}
+                                </span>
+                            </div>
+                            <h4 class="font-extrabold text-blueprint-900 text-base">${m.title}</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">${m.notes || 'Tiada catatan tambahan.'}</p>
+                            <p class="text-[11px] font-mono text-royal-700 truncate max-w-md pt-1">${m.url}</p>
+                        </div>
+
+                        <div class="flex sm:flex-col gap-2 shrink-0 pt-2 sm:pt-0">
+                            <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <span>Buka Google Drive</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                            <div class="flex gap-2">
+                                <button onclick="copyLinkToClipboard('${m.url.replace(/'/g, "\\'")}')" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin Pautan</span>
+                                </button>
+                                <button onclick="deleteMinute('${m.id}')" title="Padam Minit" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            refreshLucideIcons();
+        }
+
+        function handleAddMinute(e) {
+            e.preventDefault();
+            const newMinute = {
+                id: 'min_' + Date.now(),
+                title: document.getElementById('min-title').value.trim(),
+                date: document.getElementById('min-date').value,
+                category: document.getElementById('min-category').value,
+                url: document.getElementById('min-url').value.trim(),
+                notes: document.getElementById('min-notes').value.trim()
+            };
+
+            minutesData.unshift(newMinute);
+            SafeStorage.setItem(STORAGE_KEYS.MINUTES, JSON.stringify(minutesData));
+            renderMinutes();
+            e.target.reset();
+            document.getElementById('min-url').value = DRIVE_LINKS.MINIT_MESYUARAT;
+            showToast('Minit Mesyuarat Disimpan', 'Pautan Google Drive minit mesyuarat berjaya ditambah ke senarai.');
+        }
+
+        function deleteMinute(id) {
+            minutesData = minutesData.filter(m => m.id !== id);
+            SafeStorage.setItem(STORAGE_KEYS.MINUTES, JSON.stringify(minutesData));
+            renderMinutes();
+            showToast('Rekod Dipadam', 'Minit mesyuarat telah dikeluarkan daripada arkib.');
+        }
+
+        // -------------------------------------------------------------------
+        // 5B. RUANGAN OPR (ONE PAGE REPORT) & PAUTAN GOOGLE DRIVE OPR
+        // -------------------------------------------------------------------
+        let activeOprCategory = 'semua';
+
+        function renderOprMasterFolder() {
+            document.getElementById('opr-master-folder-display').textContent = oprMasterFolderUrl;
+            document.getElementById('opr-master-folder-link').href = oprMasterFolderUrl;
+        }
+
+        function copyOprMasterFolderLink() {
+            copyLinkToClipboard(oprMasterFolderUrl);
+        }
+
+        function openOprFolderModal() {
+            document.getElementById('in-opr-master-url').value = oprMasterFolderUrl;
+            document.getElementById('opr-folder-modal').classList.remove('hidden');
+        }
+
+        function saveOprMasterFolder(e) {
+            e.preventDefault();
+            oprMasterFolderUrl = document.getElementById('in-opr-master-url').value.trim();
+            SafeStorage.setItem(STORAGE_KEYS.OPR_FOLDER, oprMasterFolderUrl);
+            renderOprMasterFolder();
+            closeModal('opr-folder-modal');
+            showToast('Link Folder Utama Disimpan', 'Pautan folder induk Google Drive OPR telah dikemaskini.');
+        }
+
+        function renderOprList() {
+            const query = document.getElementById('opr-search').value.toLowerCase().trim();
+            const listEl = document.getElementById('opr-list');
+
+            const filtered = oprListData.filter(item => {
+                const matchCat = activeOprCategory === 'semua' || item.category === activeOprCategory;
+                const matchText = item.title.toLowerCase().includes(query) ||
+                                  item.target.toLowerCase().includes(query) ||
+                                  item.impact.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-dashed border-slate-300 text-center">
+                        <i data-lucide="file-search" class="w-9 h-9 text-slate-400 mx-auto mb-2"></i>
+                        <p class="font-bold text-slate-700 text-sm">Tiada rekod OPR ditemui bagi tapisan ini.</p>
+                        <p class="text-xs text-slate-500 mt-1">Sila pilih kategori lain atau daftarkan pautan OPR Google Drive baharu.</p>
+                    </div>
+                `;
+                refreshLucideIcons();
+                return;
+            }
+
+            filtered.forEach(item => {
+                let badgeClass = 'bg-sky-50 text-royal-700 border-sky-200';
+                if (item.category === 'Bengkel & PLC Guru') badgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
+                if (item.category === 'Minggu STEM & Inovasi') badgeClass = 'bg-amber-50 text-crestgold-600 border-amber-200';
+                if (item.category === 'Pertandingan & Kokurikulum') badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+                if (item.category === 'Pengurusan & 5S Bengkel') badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50/80 rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-royal-400 transition';
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-2 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${badgeClass}">${item.category}</span>
+                                <span class="font-mono text-xs text-slate-500 flex items-center gap-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${item.date}
+                                </span>
+                            </div>
+                            <h4 class="font-extrabold text-blueprint-900 text-base leading-snug">${item.title}</h4>
+                            <p class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-3.5 h-3.5 text-royal-600 shrink-0"></i>
+                                <span>${item.target}</span>
+                            </p>
+                            <div class="p-3 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+                                <strong class="text-blueprint-900">Impak:</strong> ${item.impact}
+                            </div>
+                            <p class="text-[11px] font-mono text-royal-700 truncate max-w-md">${item.url}</p>
+                        </div>
+
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <span>Buka Fail OPR</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                            <button onclick="openOprPreviewModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-blueprint-900 border border-slate-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5 text-crestgold-600"></i>
+                                <span>Pratonton OPR</span>
+                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="copyLinkToClipboard('${item.url.replace(/'/g, "\\'")}')" title="Salin Link Drive OPR" class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin</span>
+                                </button>
+                                <button onclick="deleteOpr('${item.id}')" title="Padam Rekod OPR" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            refreshLucideIcons();
+        }
+
+        document.querySelectorAll('.opr-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.opr-tab-btn').forEach(b => {
+                    b.classList.remove('bg-blueprint-900', 'text-white', 'font-extrabold');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-bold');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200', 'font-bold');
+                btn.classList.add('bg-blueprint-900', 'text-white', 'font-extrabold');
+
+                activeOprCategory = btn.getAttribute('data-oprcat');
+                renderOprList();
+            });
+        });
+
+        function handleAddOpr(e) {
+            e.preventDefault();
+            const newOpr = {
+                id: 'opr_' + Date.now(),
+                title: document.getElementById('opr-title').value.trim(),
+                category: document.getElementById('opr-category').value,
+                date: document.getElementById('opr-date').value,
+                target: document.getElementById('opr-target').value.trim(),
+                url: document.getElementById('opr-url').value.trim(),
+                impact: document.getElementById('opr-impact').value.trim()
+            };
+
+            oprListData.unshift(newOpr);
+            SafeStorage.setItem(STORAGE_KEYS.OPR_LIST, JSON.stringify(oprListData));
+            renderOprList();
+            e.target.reset();
+            document.getElementById('opr-url').value = oprMasterFolderUrl;
+            showToast('Rekod OPR Disimpan', 'Pautan Google Drive OPR telah direkodkan ke dalam portal.');
+        }
+
+        function openOprPreviewModal(oprId) {
+            const opr = oprListData.find(o => o.id === oprId);
+            if (!opr) return;
+
+            document.getElementById('prev-opr-id').value = opr.id;
+            document.getElementById('prev-opr-title').textContent = opr.title;
+            document.getElementById('prev-opr-meta').textContent = `${opr.category} • Tarikh: ${opr.date}`;
+            document.getElementById('prev-opr-target').textContent = opr.target;
+            document.getElementById('prev-opr-impact').textContent = opr.impact;
+            document.getElementById('prev-opr-url').value = opr.url;
+            document.getElementById('prev-opr-open-btn').href = opr.url;
+
+            document.getElementById('opr-preview-modal').classList.remove('hidden');
+            refreshLucideIcons();
+        }
+
+        function updateSingleOprLink(e) {
+            e.preventDefault();
+            const oprId = document.getElementById('prev-opr-id').value;
+            const updatedUrl = document.getElementById('prev-opr-url').value.trim();
+
+            const idx = oprListData.findIndex(o => o.id === oprId);
+            if (idx !== -1) {
+                oprListData[idx].url = updatedUrl;
+                SafeStorage.setItem(STORAGE_KEYS.OPR_LIST, JSON.stringify(oprListData));
+                document.getElementById('prev-opr-open-btn').href = updatedUrl;
+                renderOprList();
+                showToast('Pautan OPR Dikemaskini', 'URL Google Drive fail OPR telah disimpan.');
+            }
+        }
+
+        function deleteOpr(id) {
+            oprListData = oprListData.filter(o => o.id !== id);
+            SafeStorage.setItem(STORAGE_KEYS.OPR_LIST, JSON.stringify(oprListData));
+            renderOprList();
+            showToast('Rekod OPR Dipadam', 'Laporan OPR telah dikeluarkan daripada senarai.');
+        }
+
+        // -------------------------------------------------------------------
+        // 6. SUB-UTILITI: LAPORAN KEROSAKAN ALATAN BENGKEL
+        // -------------------------------------------------------------------
+        function handleDamageReport(e) {
+            e.preventDefault();
+            const teacher = document.getElementById('dmg-teacher').value.trim();
+            const workshop = document.getElementById('dmg-workshop').value;
+            e.target.reset();
+            showToast('Laporan Kerosakan Direkod', `Terima kasih ${teacher}. Laporan kerosakan di ${workshop} telah dimaklumkan kepada Penyelaras Aset.`);
+        }
+
+        // -------------------------------------------------------------------
+        // 7. FUNGSI BANTUAN: MODAL, CLIPBOARD, TOAST, LUCIDE & RESET DATA
+        // -------------------------------------------------------------------
+        function refreshLucideIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function copyLinkToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Pautan Disalin', 'URL Google Drive telah disalin ke papan keratan (clipboard).');
+        }
+
+        let toastTimer;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        function resetAllPortalData() {
+            SafeStorage.removeItem(STORAGE_KEYS.SCHOOL);
+            SafeStorage.removeItem(STORAGE_KEYS.ORG);
+            SafeStorage.removeItem(STORAGE_KEYS.DSKP);
+            SafeStorage.removeItem(STORAGE_KEYS.QUESTIONS);
+            SafeStorage.removeItem(STORAGE_KEYS.MINUTES);
+            SafeStorage.removeItem(STORAGE_KEYS.OPR_LIST);
+            SafeStorage.removeItem(STORAGE_KEYS.OPR_FOLDER);
+
+            schoolData = { ...defaultSchool };
+            orgData = { ...defaultOrg };
+            dskpData = JSON.parse(JSON.stringify(defaultDskpRpt));
+            questionsData = JSON.parse(JSON.stringify(defaultQuestions));
+            minutesData = JSON.parse(JSON.stringify(defaultMinutes));
+            oprListData = JSON.parse(JSON.stringify(defaultOprList));
+            oprMasterFolderUrl = defaultOprFolder;
+
+            renderSchoolInfo();
+            renderOrgChart();
+            renderDskpRpt();
+            renderQuestions();
+            renderMinutes();
+            renderOprMasterFolder();
+            renderOprList();
+            showToast('Pautan Asal Dipulihkan', 'Semua 5 pautan rasmi Google Drive Panitia RBT SMK Cherang Ruku telah dipulihkan.');
+        }
+
+        // Navigasi Mobile Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Tutup modal apabila klik pada latar belakang gelap
+        window.addEventListener('click', (e) => {
+            ['school-modal', 'org-modal', 'syllabus-modal', 'question-modal', 'opr-folder-modal', 'opr-preview-modal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) closeModal(id);
+            });
+        });
+
+        // Inisialisasi Semua Paparan Semasa Muatan Halaman
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSchoolInfo();
+            renderOrgChart();
+            renderDskpRpt();
+            renderQuestions();
+            renderMinutes();
+            renderOprMasterFolder();
+            renderOprList();
+            refreshLucideIcons();
+        });
+    </script>
+</body>
+</html>
